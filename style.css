@@ -3,7 +3,7 @@
 
 /* Dark theme */
 :root{color-scheme:dark;--paper:#0d111b;--line:#292f3e;--purple:#a394ff}
-body{color:#f0f1f7}
+body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 .topbar{background:rgba(13,17,27,.93)}
 .brand small,.topbar nav,.eyebrow,.tool-number,.tool-card p,.tool-card label,.tool-foot,.scope-note,.lecture-count,.lecture-list p,.lecture-tag,footer{color:#a2a7b5}
 .topbar nav a:hover,.hero h1 span,.top-cta span,.hero-note .note-icon,.angle-mark,.lecture-no,footer>span:last-child b{color:var(--purple)}
@@ -29,7 +29,7 @@ body{color:#f0f1f7}
 .banner-right p{color:#c2c5ce}
 .banner-star{color:#202638}
 .footer-brand{color:#f0f1f7}
-.hero h1.english-heading{text-align:right}
+.hero h1.english-heading{text-align:left}
 .lecture-pills{display:flex;flex-wrap:wrap;gap:9px;margin:-8px 0 22px}
 .lecture-pills a{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#b7bbc7;font-size:11px;transition:background .2s,border-color .2s,color .2s}
 .lecture-pills a:hover{background:#292443;border-color:#514781;color:#d0c8ff}
@@ -50,3 +50,24 @@ body{color:#f0f1f7}
 .reference-content .math-line{direction:ltr;text-align:left;color:#d3ceff;font:12px 'DM Mono',monospace;background:#101522;border-radius:5px;padding:6px 9px;overflow-wrap:anywhere}
 .reference{scroll-margin-top:90px}
 @media(max-width:800px){.reference-grid{grid-template-columns:1fr}.reference{padding-top:38px}.topbar nav{gap:10px}}
+.formula-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:7px}
+.formula-entry .formula-picker{font-size:10px;padding:0 7px}
+.formula-entry .formula-input{min-width:0}
+
+.graph-panel{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:28px;align-items:center;margin-top:20px;padding:26px;background:#171c29;border:1px solid var(--line);border-radius:12px;scroll-margin-top:95px}
+.graph-copy h3{font-size:22px;margin:12px 0 7px}
+.graph-copy p{font-size:12px;line-height:1.8;color:#a2a7b5;margin:0 0 16px}
+.graph-copy label{display:block;font-size:11px;color:#b9bdc8;margin-bottom:6px}
+.graph-copy select{width:100%;height:40px;border:1px solid #343b4c;background:#101522;color:#f0f1f7;border-radius:6px;padding:0 10px;font-family:inherit;font-size:12px;color-scheme:dark}
+.graph-copy select:focus{outline:1px solid var(--purple)}
+.graph-facts{min-height:48px;margin-top:12px;padding:9px 11px;border-radius:6px;background:#101522;color:#d0c8ff;font:11px/1.7 'DM Mono',monospace}
+.graph-visual{min-width:0;background:#101522;border:1px solid #2c3343;border-radius:9px;padding:12px}
+.graph-legend{display:flex;justify-content:space-between;gap:10px;padding:3px 5px 7px;color:#a2a7b5;font:10px 'DM Mono',monospace}
+.graph-legend span:first-child{color:var(--lime);font-size:12px}
+#trigGraph{display:block;width:100%;height:auto;overflow:visible}
+#trigGraph .grid-line{stroke:#293142;stroke-width:1}
+#trigGraph .axis-line{stroke:#8990a1;stroke-width:1.35}
+#trigGraph .tick-label{fill:#a2a7b5;font:12px 'DM Mono',monospace}
+#trigGraph .function-curve{fill:none;stroke:#c9ed58;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#trigGraph .axis-label{fill:#d5d7df;font:13px 'DM Mono',monospace}
+@media(max-width:800px){.graph-panel{grid-template-columns:1fr;padding:20px;gap:18px}.graph-copy h3{font-size:20px}}

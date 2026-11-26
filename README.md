@@ -1,20 +1,24 @@
 # Math.one — Mathematics 1
 
-موقع مذاكرة تفاعلي باللغة العربية لموضوعات أول خمس محاضرات في Mathematics 1. المشروع يستخدم HTML وCSS وJavaScript فقط، ولا يحتاج تثبيت حزم.
+An interactive study website for topics from the first five Mathematics 1 lectures. It uses plain HTML, CSS, and JavaScript and requires no package installation.
 
-## التشغيل
-افتحي `index.html` في المتصفح مباشرة. ويمكن في VS Code تثبيت إضافة Live Server ثم الضغط بزر الفأرة الأيمن على `index.html` واختيار **Open with Live Server**.
+## Run locally
 
-## الأدوات
-- **المحاضرة 1:** تركيب دالتين، عكس الدوال الخطية والقوى على الفرع الرئيسي، شروط المجال، تقدير عددي للمدى على فترة، وفحص إرشادي للزوجية أو الفردية.
-- **المحاضرة 2:** تقريب النهايات من جهة واحدة أو جهتين وعند ±∞، وفحص عددي للاستمرارية ونوع الانقطاع المحتمل.
-- **المحاضرة 3:** حساب الدوال المثلثية ومقلوباتها، والأسية، واللوغاريتم الطبيعي، والهايبر بولك.
-- **المحاضرة 4:** حساب الدوال المثلثية العكسية والهايبر بولك العكسية، وعكس الدوال الأسية واللوغاريتمية.
-- **المحاضرة 5:** اشتقاق تعبيرات تشمل الجمع والطرح والضرب والقسمة والأسس والدوال المثلثية والأسية واللوغاريتمية والهايبر بولك، بما فيها قاعدة السلسلة.
+Open `index.html` in a browser. In VS Code, you can also install the Live Server extension, right-click `index.html`, and choose **Open with Live Server**.
 
-اكتبي التعبيرات باستخدام `x`, الأقواس، `+ - * / ^`، والدوال مثل `sin(x)`, `ln(x)`, `sqrt(x)`. اشتقاق الدوال رمزي، أما تقدير النهايات والاستمرارية والمدى على فترة وفحص التماثل فعددي وإرشادي. الأداة تعرض شروط المجال وتتحقق من قيمة `x` واحدة؛ والنتائج العددية ليست برهانًا رمزيًا، خصوصًا عند القيم الحدية أو النقاط الشاذة.
+## Tools
 
-ملفات المقرر الأصلية أُرفقت منفصلة ولم تُنسخ إلى المستودع.
+- **Lecture 1:** Function composition, inverse linear and power functions on the principal branch, domain checks, numerical range estimates, and symmetry hints.
+- **Lecture 2:** One-sided and two-sided limits, limits at ±∞, and numerical continuity checks with possible discontinuity classifications.
+- **Lecture 3:** Trigonometric and reciprocal trigonometric functions, exponential and logarithmic functions, and hyperbolic functions.
+- **Lecture 4:** Inverse trigonometric and hyperbolic functions, and inverses of exponential and logarithmic functions.
+- **Lecture 5:** Symbolic differentiation with sum, product, quotient, power, trigonometric, exponential, logarithmic, hyperbolic, and chain rules.
+- **Lecture 3–4 graph explorer:** Interactive plots for sin, cos, tan, cot, sec, csc, the principal branches of sin⁻¹, cos⁻¹, and tan⁻¹, plus exponential, logarithmic, and hyperbolic functions.
 
-## النشر على GitHub Pages
-من GitHub افتحي المستودع، ثم **Settings → Pages**. اختاري النشر من الفرع `main` والمجلد `/ (root)` ثم احفظي. بعد ظهور رابط الموقع يمكنك مشاركته.
+Enter expressions using `x`, parentheses, `+ - * / ^`, and functions such as `sin(x)`, `ln(x)`, and `sqrt(x)`. Derivatives are symbolic; limits, continuity, range estimates, and symmetry checks are numerical and should be treated as study aids rather than proofs.
+
+The original course PDFs are kept separately and are not part of this repository.
+
+## GitHub Pages
+
+In the repository, open **Settings → Pages**. Select deployment from the `main` branch and the `/ (root)` folder, then save. Share the Pages URL after deployment completes.
