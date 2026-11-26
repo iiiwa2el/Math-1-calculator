@@ -96,3 +96,5 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 .reference-content h4:first-child{margin-top:2px}
 .tools{padding-top:44px}
 @media(max-width:800px){.tools{padding-top:48px}}
+.tool-subhead{font-size:14px;color:#eef0f7;margin:16px 0 4px}
+.tool-grid{align-items:start}

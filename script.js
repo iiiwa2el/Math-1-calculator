@@ -62,6 +62,7 @@ function parseExpression(source) {
       return {t:'f',name,arg};
     }
     if (name === 'x') return {t:'x'};
+    if (name === 'y') return {t:'y'};
     if (name === 'pi') return {t:'n',v:Math.PI};
     if (name === 'e') return {t:'n',v:Math.E};
     throw new Error(`Function or symbol ${token} is not supported.`);
@@ -96,14 +97,15 @@ function applyFunction(name, x) {
   }
 }
 
-function evaluate(node, x) {
+function evaluate(node, x, y=NaN) {
   let value;
   if (node.t === 'n') value = node.v;
   else if (node.t === 'x') value = x;
-  else if (node.t === 'u') value = node.op === '-' ? -evaluate(node.v,x) : evaluate(node.v,x);
-  else if (node.t === 'f') value = applyFunction(node.name,evaluate(node.arg,x));
+  else if (node.t === 'y') value = y;
+  else if (node.t === 'u') value = node.op === '-' ? -evaluate(node.v,x,y) : evaluate(node.v,x,y);
+  else if (node.t === 'f') value = applyFunction(node.name,evaluate(node.arg,x,y));
   else {
-    const a = evaluate(node.a,x), b = evaluate(node.b,x);
+    const a = evaluate(node.a,x,y), b = evaluate(node.b,x,y);
     if (node.op === '+') value = a+b;
     if (node.op === '-') value = a-b;
     if (node.op === '*') value = a*b;
@@ -143,6 +145,7 @@ function printExpr(n,parent=0,right=false) {
   let s;
   if (n.t==='n') s = Number(n.v.toPrecision(7)).toString();
   else if (n.t==='x') s='x';
+  else if (n.t==='y') s='y';
   else if (n.t==='f') s=`${n.name}(${printExpr(n.arg)})`;
   else if (n.t==='u') s=`${n.op}${printExpr(n.v,4)}`;
   else s=`${printExpr(n.a,precedence(n))} ${n.op} ${printExpr(n.b,precedence(n),true)}`;
@@ -332,13 +335,68 @@ if ($('calculateInverse')) $('calculateInverse').addEventListener('click',()=>{
   } catch(e) { show('inverseResult',e.message); }
 });
 
-// LECTURE 05: symbolic differentiation for the rules in the lecture.
+// LECTURES 05–06: symbolic first, second, and third derivatives.
 if ($('differentiate')) $('differentiate').addEventListener('click',()=>{
   try {
-    const node=parseExpression($('derivativeExpr').value),x=readNum('derivativeX'),rules=new Set();
-    const d=simplify(derivative(node,rules)),value=evaluate(d,x);
-    show('derivativeResult',`f′(x) = ${printExpr(d)}\nf′(${fmt(x)}) = ${fmt(value)}\nRules used: ${[...rules].join(', ')||'derivative of a constant'}`);
+    const node=parseExpression($('derivativeExpr').value),x=readNum('derivativeX'),order=Number($('derivativeOrder').value),rules=new Set();
+    let d=node;
+    for(let i=0;i<order;i++){const stepRules=new Set();d=simplify(derivative(d,stepRules));stepRules.forEach(rule=>rules.add(rule));}
+    const value=evaluate(d,x),symbol=`f${'′'.repeat(order)}`;
+    show('derivativeResult',`${symbol}(x) = ${printExpr(d)}\n${symbol}(${fmt(x)}) = ${fmt(value)}\nRules used: ${[...rules].join(', ')||'derivative of a constant'}`);
   } catch(e) { show('derivativeResult',e.message); }
+});
+
+function numericSlope(node, x, y=undefined, axis='x') {
+  const center=axis==='x'?x:y,h=1e-5*Math.max(1,Math.abs(center));
+  const plus=axis==='x'?evaluate(node,x+h,y):evaluate(node,x,y+h);
+  const minus=axis==='x'?evaluate(node,x-h,y):evaluate(node,x,y-h);
+  return (plus-minus)/(2*h);
+}
+
+if ($('calculateImplicit')) $('calculateImplicit').addEventListener('click',()=>{
+  try {
+    const node=parseExpression($('implicitExpr').value),x=readNum('implicitX'),y=readNum('implicitY');
+    const residual=evaluate(node,x,y),fx=numericSlope(node,x,y,'x'),fy=numericSlope(node,x,y,'y');
+    if(Math.abs(fy)<1e-10)throw new Error('F_y is approximately 0 here, so dy/dx is not defined by this formula.');
+    const slope=-fx/fy,pointNote=Math.abs(residual)>1e-4*(1+Math.abs(fx)+Math.abs(fy))?' The entered point is not very close to F(x,y)=0.':'';
+    show('implicitResult',`F(${fmt(x)}, ${fmt(y)}) ≈ ${fmt(residual)}\nF_x ≈ ${fmt(fx)}; F_y ≈ ${fmt(fy)}\ndy/dx = −F_x/F_y ≈ ${fmt(slope)}.${pointNote}`);
+  } catch(e) { show('implicitResult',e.message); }
+});
+
+if ($('calculateParametric')) $('calculateParametric').addEventListener('click',()=>{
+  try {
+    const t=readNum('paramT'),xNode=parseExpression($('paramX').value.replace(/\bt\b/gi,'x')),yNode=parseExpression($('paramY').value.replace(/\bt\b/gi,'x'));
+    const dx=numericSlope(xNode,t),dy=numericSlope(yNode,t);
+    if(Math.abs(dx)<1e-10)throw new Error('dx/dt is approximately 0 here, so dy/dx is undefined or has a vertical tangent.');
+    show('parametricResult',`At t = ${fmt(t)}: dx/dt ≈ ${fmt(dx)}; dy/dt ≈ ${fmt(dy)}\ndy/dx = (dy/dt)/(dx/dt) ≈ ${fmt(dy/dx)}.`);
+  } catch(e) { show('parametricResult',e.message); }
+});
+
+if ($('calculateLogDiff')) $('calculateLogDiff').addEventListener('click',()=>{
+  try {
+    const node=parseExpression($('logDiffExpr').value),x=readNum('logDiffX'),y=evaluate(node,x);
+    if(Math.abs(y)<1e-12)throw new Error('Logarithmic differentiation requires y ≠ 0 at this point.');
+    const rules=new Set(),d=simplify(derivative(node,rules)),slope=evaluate(d,x),logDerivative=simplify({t:'b',op:'/',a:d,b:node});
+    show('logDiffResult',`y′/y = d/dx[ln|y|] = ${printExpr(logDerivative)}\nAt x = ${fmt(x)}: y = ${fmt(y)}; y′/y ≈ ${fmt(slope/y)}\ny′ = y·(y′/y) ≈ ${fmt(y*(slope/y))}\nRules used: ${[...rules].join(', ')||'constant rule'}`);
+  } catch(e) { show('logDiffResult',e.message); }
+});
+
+if ($('calculateSeries')) $('calculateSeries').addEventListener('click',()=>{
+  try {
+    const node=parseExpression($('seriesExpr').value),center=readNum('seriesCenter'),target=readNum('seriesTarget'),order=Number($('seriesOrder').value);
+    let d=node,factorial=1,approximation=0;const coefficients=[];
+    for(let k=0;k<=order;k++){
+      if(k>0){d=simplify(derivative(d,new Set()));factorial*=k;}
+      const coefficient=evaluate(d,center)/factorial;
+      coefficients.push(coefficient);approximation+=coefficient*Math.pow(target-center,k);
+    }
+    const polynomial=coefficients.map((coefficient,k)=>{
+      const magnitude=fmt(Math.abs(coefficient));
+      const term=k===0?magnitude:`${magnitude}·(x − ${fmt(center)})${k===1?'':`^${k}`}`;
+      return `${k===0?(coefficient<0?'−':''):coefficient<0?' − ':' + '}${term}`;
+    }).join('');
+    show('seriesResult',`T_${order}(x) ≈ ${polynomial}\nAt x = ${fmt(target)}: f(x) ≈ ${fmt(approximation)}${center===0?' (Maclaurin approximation)':' (Taylor approximation)'}`);
+  } catch(e) { show('seriesResult',e.message); }
 });
 
 // LECTURES 03–04: plot the trigonometric functions and principal inverse branches.
