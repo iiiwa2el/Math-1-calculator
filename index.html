@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=clearer-results">
+  <link rel="stylesheet" href="style.css?v=seven-lecture-reference">
 </head>
 <body>
 <header class="topbar">
@@ -22,7 +22,7 @@
   <div class="hero-copy">
     <div class="eyebrow"><i></i> INTERACTIVE STUDY SPACE</div>
     <h1 class="english-heading">mistakes make<br><span>better engineers</span></h1>
-    <p>Quick tools to calculate, understand the rules, and review the topics from the first five Math 1 lectures.</p>
+    <p>Quick tools for core topics, plus a reference covering all seven Math 1 lectures.</p>
     <a class="primary-btn" href="#tools">Explore the toolkit <span>→</span></a>
     <div class="hero-note"><span class="note-icon">✳</span> Pick a topic and start with a simple example</div>
   </div>
@@ -31,6 +31,132 @@
     <div class="math-card card-back"><span>f(x)</span><b>lim</b><small>x → a</small></div>
     <div class="math-card card-main"><span class="tiny-label">MATH 1 / TOOLKIT</span><div class="integral">∂ <em>f</em><br><small>∂x</small></div><div class="card-line"></div><div class="card-bottom"><span>Learn the idea</span><span class="green-dot"></span></div></div>
     <div class="float-chip chip-a">sin x</div><div class="float-chip chip-b">x → 0</div><div class="sparkle">✳</div>
+  </div>
+</section>
+<section class="reference section" id="reference" aria-labelledby="reference-heading">
+  <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2 id="reference-heading">Rules from all seven lectures</h2><p class="reference-intro">Open a lecture to browse its definitions, identities, graph properties, and differentiation formulas.</p></div><span class="lecture-count">LECTURES 01–07</span></div>
+  <div class="reference-grid">
+    <details class="reference-card">
+      <summary><span>Functions, domain &amp; composition</span><b>01</b></summary>
+      <div class="reference-content">
+        <h4>Function, domain and range</h4>
+        <p class="math-line" dir="ltr">f: S → T assigns each x ∈ S exactly one output f(x); Domain(f) = S; Range(f) = {f(x) : x ∈ S}</p>
+        <p class="math-line" dir="ltr">Denominator ≠ 0; even-root radicand ≥ 0; logarithm argument &gt; 0</p>
+        <h4>Composition and inverse</h4>
+        <p class="math-line" dir="ltr">(g ∘ f)(x) = g(f(x)); require x ∈ Domain(f) and f(x) ∈ Domain(g)</p>
+        <p class="math-line" dir="ltr">f⁻¹(f(x)) = x; f(f⁻¹(y)) = y; Domain(f⁻¹) = Range(f)</p>
+        <p>The inverse exists as a function when f is one-to-one (horizontal-line test). Its graph reflects the graph of f across y = x.</p>
+        <h4>Symmetry</h4>
+        <p class="math-line" dir="ltr">Even: f(−x) = f(x) (y-axis symmetry); odd: f(−x) = −f(x) (origin symmetry)</p>
+      </div>
+    </details>
+    <details class="reference-card">
+      <summary><span>Limits &amp; continuity</span><b>02</b></summary>
+      <div class="reference-content">
+        <h4>Limit laws</h4>
+        <p class="math-line" dir="ltr">If lim f(x) = L and lim g(x) = M: lim(f ± g) = L ± M; lim(cf) = cL; lim(fg) = LM</p>
+        <p class="math-line" dir="ltr">lim(f/g) = L/M when M ≠ 0; lim[f(x)]ⁿ = Lⁿ</p>
+        <h4>One-sided limits and continuity</h4>
+        <p class="math-line" dir="ltr">limₓ→ₐ f(x) = L exists exactly when limₓ→ₐ⁻ f(x) = limₓ→ₐ⁺ f(x) = L</p>
+        <p class="math-line" dir="ltr">f is continuous at a iff f(a) is defined and limₓ→ₐ f(x) = f(a)</p>
+        <p>A removable discontinuity has a limit but a missing or mismatched point value; a jump has unequal one-sided limits; an infinite discontinuity has a one-sided limit that diverges.</p>
+        <h4>Limits at infinity</h4>
+        <p class="math-line" dir="ltr">For n &gt; 0: limₓ→∞ 1/xⁿ = 0 and limₓ→−∞ 1/xⁿ = 0</p>
+      </div>
+    </details>
+    <details class="reference-card">
+      <summary><span>Trigonometric, exponential &amp; hyperbolic</span><b>03</b></summary>
+      <div class="reference-content">
+        <h4>Trigonometric ratios and identities</h4>
+        <p class="math-line" dir="ltr">sin θ = opposite/hypotenuse; cos θ = adjacent/hypotenuse; tan θ = sin θ/cos θ</p>
+        <p class="math-line" dir="ltr">csc θ = 1/sin θ; sec θ = 1/cos θ; cot θ = cos θ/sin θ = 1/tan θ</p>
+        <p class="math-line" dir="ltr">sin²x + cos²x = 1; sec²x = 1 + tan²x; csc²x = 1 + cot²x</p>
+        <p class="math-line" dir="ltr">sin(a ± b) = sin a cos b ± cos a sin b; cos(a ± b) = cos a cos b ∓ sin a sin b</p>
+        <p class="math-line" dir="ltr">tan(a ± b) = (tan a ± tan b)/(1 ∓ tan a tan b)</p>
+        <p class="math-line" dir="ltr">sin(2x) = 2sin x cos x; cos(2x) = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x</p>
+        <p class="math-line" dir="ltr">sin²x = [1 − cos(2x)]/2; cos²x = [1 + cos(2x)]/2; tan(2x) = 2tan x/(1 − tan²x)</p>
+        <h4>Trig graph domain, range and period</h4>
+        <p class="math-line" dir="ltr">sin x: D = ℝ, R = [−1,1], period 2π, odd; cos x: D = ℝ, R = [−1,1], period 2π, even</p>
+        <p class="math-line" dir="ltr">tan x: D = ℝ \ {π/2 + kπ}, R = ℝ, period π, odd; cot x: D = ℝ \ {kπ}, R = ℝ, period π, odd</p>
+        <p class="math-line" dir="ltr">sec x: D = ℝ \ {π/2 + kπ}, R = (−∞,−1] ∪ [1,∞), period 2π, even</p>
+        <p class="math-line" dir="ltr">csc x: D = ℝ \ {kπ}, R = (−∞,−1] ∪ [1,∞), period 2π, odd; k ∈ ℤ</p>
+        <h4>Exponential and hyperbolic functions</h4>
+        <p class="math-line" dir="ltr">aᵐaⁿ = aᵐ⁺ⁿ; aᵐ/aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; a⁻ⁿ = 1/aⁿ; (ab)ˣ = aˣbˣ</p>
+        <p class="math-line" dir="ltr">cosh x = (eˣ + e⁻ˣ)/2; sinh x = (eˣ − e⁻ˣ)/2; tanh x = sinh x/cosh x</p>
+        <p class="math-line" dir="ltr">coth x = cosh x/sinh x; sech x = 1/cosh x; csch x = 1/sinh x</p>
+        <p class="math-line" dir="ltr">cosh²x − sinh²x = 1; sinh(2x) = 2sinh x cosh x; cosh(2x) = cosh²x + sinh²x</p>
+        <p class="math-line" dir="ltr">sinh²x = [cosh(2x) − 1]/2; cosh²x = [cosh(2x) + 1]/2; tanh(2x) = 2tanh x/[1 + tanh²x]</p>
+        <p class="math-line" dir="ltr">sinh: D=ℝ, R=ℝ (odd); cosh: D=ℝ, R=[1,∞) (even); tanh: D=ℝ, R=(−1,1) (odd)</p>
+        <p class="math-line" dir="ltr">coth: D=ℝ\{0}, R=(−∞,−1)∪(1,∞); sech: D=ℝ, R=(0,1]; csch: D=ℝ\{0}, R=ℝ\{0}</p>
+        <p>Hyperbolic functions are not periodic; cosh and sech are even, while sinh, tanh, coth and csch are odd.</p>
+      </div>
+    </details>
+    <details class="reference-card">
+      <summary><span>Inverse functions &amp; logarithms</span><b>04</b></summary>
+      <div class="reference-content">
+        <h4>Principal inverse-trig branches</h4>
+        <p class="math-line" dir="ltr">arcsin: D = [−1,1], R = [−π/2,π/2]; arccos: D = [−1,1], R = [0,π]</p>
+        <p class="math-line" dir="ltr">arctan: D = ℝ, R = (−π/2,π/2); inverse-trig graphs are non-periodic</p>
+        <p class="math-line" dir="ltr">sin(arcsin x) = x; arcsin(sin x) = x only for x ∈ [−π/2,π/2]</p>
+        <p class="math-line" dir="ltr">cos(arccos x) = x; arccos(cos x) = x only for x ∈ [0,π]</p>
+        <p class="math-line" dir="ltr">tan(arctan x) = x; arctan(tan x) = x only for −π/2 &lt; x &lt; π/2</p>
+        <p class="math-line" dir="ltr">arccsc x = arcsin(1/x); arcsec x = arccos(1/x); arccot x = π/2 − arctan x (principal range (0,π))</p>
+        <p><strong>Notation:</strong> sin⁻¹x means arcsin x; 1/sin x means csc x.</p>
+        <h4>Exponential, logarithm and inverse-hyperbolic laws</h4>
+        <p class="math-line" dir="ltr">aˣ ↔ logₐx, where a &gt; 0 and a ≠ 1; Domain(logₐx) = (0,∞), Range = ℝ</p>
+        <p class="math-line" dir="ltr">ln(eˣ) = x; eˡⁿˣ = x for x &gt; 0; ln(xy) = ln x + ln y</p>
+        <p class="math-line" dir="ltr">ln(x/y) = ln x − ln y; ln(xʳ) = r ln x; Domain(ln x) = (0,∞), Range = ℝ</p>
+        <p class="math-line" dir="ltr">arsech x = arcosh(1/x); arcsch x = arsinh(1/x); arcoth x = artanh(1/x)</p>
+      </div>
+    </details>
+    <details class="reference-card">
+      <summary><span>Derivative definition &amp; core rules</span><b>05</b></summary>
+      <div class="reference-content">
+        <h4>Definition and tangent line</h4>
+        <p class="math-line" dir="ltr">f′(x) = limₕ→₀ [f(x + h) − f(x)]/h, if the limit exists</p>
+        <p class="math-line" dir="ltr">Tangent at x = a: y − f(a) = f′(a)(x − a)</p>
+        <p>Differentiability implies continuity; continuity alone does not guarantee differentiability.</p>
+        <h4>Differentiation rules</h4>
+        <p class="math-line" dir="ltr">(cf)′ = cf′; (f ± g)′ = f′ ± g′; (fg)′ = f′g + fg′</p>
+        <p class="math-line" dir="ltr">(f/g)′ = (f′g − fg′)/g²; [f(g(x))]′ = f′(g(x))g′(x)</p>
+        <p class="math-line" dir="ltr">(c)′ = 0; (xⁿ)′ = nxⁿ⁻¹; (√x)′ = 1/(2√x); (aˣ)′ = aˣ ln a; (ln x)′ = 1/x</p>
+        <h4>Trig and hyperbolic derivatives</h4>
+        <p class="math-line" dir="ltr">(sin x)′ = cos x; (cos x)′ = −sin x; (tan x)′ = sec²x; (cot x)′ = −csc²x</p>
+        <p class="math-line" dir="ltr">(sec x)′ = sec x tan x; (csc x)′ = −csc x cot x</p>
+        <p class="math-line" dir="ltr">(sinh x)′ = cosh x; (cosh x)′ = sinh x; (tanh x)′ = sech²x; (coth x)′ = −csch²x</p>
+        <p class="math-line" dir="ltr">(sech x)′ = −sech x tanh x; (csch x)′ = −csch x coth x</p>
+      </div>
+    </details>
+    <details class="reference-card">
+      <summary><span>Inverse, implicit &amp; parametric derivatives</span><b>06</b></summary>
+      <div class="reference-content">
+        <h4>Inverse-trig derivatives</h4>
+        <p class="math-line" dir="ltr">(arcsin x)′ = 1/√(1−x²); (arccos x)′ = −1/√(1−x²); (arctan x)′ = 1/(1+x²)</p>
+        <p class="math-line" dir="ltr">(arccot x)′ = −1/(1+x²); (arcsec x)′ = 1/[|x|√(x²−1)]; (arccsc x)′ = −1/[|x|√(x²−1)]</p>
+        <h4>Inverse-hyperbolic derivatives</h4>
+        <p class="math-line" dir="ltr">(arsinh x)′ = 1/√(1+x²); (arcosh x)′ = 1/√(x²−1); (artanh x)′ = 1/(1−x²)</p>
+        <p class="math-line" dir="ltr">(arcoth x)′ = 1/(1−x²); (arsech x)′ = −1/[x√(1−x²)]; (arcsch x)′ = −1/[|x|√(1+x²)]</p>
+        <p>Use |x| &gt; 1 for arcsec/arccsc, x &gt; 1 for arcosh, |x| &lt; 1 for artanh, |x| &gt; 1 for arcoth, 0 &lt; x &lt; 1 for arsech, and x ≠ 0 for arcsch.</p>
+        <h4>Implicit, parametric and higher derivatives</h4>
+        <p>For an implicit relation, differentiate both sides with respect to x, treat y as a function of x, then solve for y′.</p>
+        <p class="math-line" dir="ltr">If x = g(t), y = h(t): dy/dx = (dy/dt)/(dx/dt), when dx/dt ≠ 0</p>
+        <p class="math-line" dir="ltr">y′ = dy/dx; y″ = d²y/dx²; y⁽ⁿ⁾ = dⁿy/dxⁿ</p>
+      </div>
+    </details>
+    <details class="reference-card">
+      <summary><span>Logarithmic differentiation &amp; Taylor series</span><b>07</b></summary>
+      <div class="reference-content">
+        <h4>Logarithmic differentiation</h4>
+        <p>Take ln of both sides, simplify with logarithm laws, differentiate implicitly, then solve for y′.</p>
+        <p class="math-line" dir="ltr">For y ≠ 0: y′/y = d/dx[ln|y|]</p>
+        <p class="math-line" dir="ltr">If y = (uᵃvᵇ)/(wᶜ), then y′/y = a(u′/u) + b(v′/v) − c(w′/w)</p>
+        <p class="math-line" dir="ltr">Example: y = xˡⁿˣ (x &gt; 0) ⇒ y′ = 2y ln(x)/x</p>
+        <h4>Taylor and Maclaurin series</h4>
+        <p class="math-line" dir="ltr">f(x) = f(a) + f′(a)(x−a)/1! + f″(a)(x−a)²/2! + f‴(a)(x−a)³/3! + ···</p>
+        <p>Maclaurin is the Taylor series at a = 0. The series represents f where it converges.</p>
+        <p class="math-line" dir="ltr">e³ˣ = 1 + 3x + 9x²/2! + 27x³/3! + ···</p>
+      </div>
+    </details>
   </div>
 </section>
 <section class="tools section" id="tools">
@@ -106,23 +232,15 @@
 </section>
 
 <section class="lectures section" id="lectures">
-  <div class="section-head"><div><div class="eyebrow"><i></i> COURSE MAP</div><h2>From functions to derivatives</h2></div><span class="lecture-count">5 lectures</span></div>
+  <div class="section-head"><div><div class="eyebrow"><i></i> COURSE MAP</div><h2>From functions to series</h2></div><span class="lecture-count">7 lectures</span></div>
   <div class="lecture-list">
     <article><span class="lecture-no">01</span><div><h3>Functions</h3><p>Domain and range, composition, inverse functions, and symmetry.</p></div><span class="lecture-tag">FUNCTIONS</span></article>
     <article><span class="lecture-no">02</span><div><h3>Limits &amp; continuity</h3><p>Limit rules, one-sided limits, and types of discontinuity.</p></div><span class="lecture-tag">LIMITS</span></article>
     <article><span class="lecture-no">03</span><div><h3>Trigonometric, exponential &amp; hyperbolic functions</h3><p>Core functions, their properties, graphs, and key identities.</p></div><span class="lecture-tag">TRANSCENDENTAL</span></article>
     <article><span class="lecture-no">04</span><div><h3>Inverse functions &amp; logarithms</h3><p>Inverse trigonometric functions, natural logarithms, and inverse exponentials.</p></div><span class="lecture-tag">INVERSE</span></article>
     <article><span class="lecture-no">05</span><div><h3>Derivatives</h3><p>Derivative definition, tangent lines, differentiation rules, and the chain rule.</p></div><span class="lecture-tag">DERIVATIVES</span></article>
-  </div>
-</section>
-
-<section class="reference section" id="reference">
-  <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2>Rules to keep handy</h2></div><span class="lecture-count">LECTURES 02–05</span></div>
-  <div class="reference-grid">
-    <details class="reference-card"><summary><span>Limits &amp; continuity</span><b>02</b></summary><div class="reference-content"><p class="math-line" dir="ltr">lim (f ± g) = lim f ± lim g</p><p class="math-line" dir="ltr">lim (fg) = (lim f)(lim g)</p><p class="math-line" dir="ltr">lim (f/g) = (lim f)/(lim g), if lim g ≠ 0</p><p>f is continuous at a if f(a) is defined, lim<sub>x→a</sub> f(x) exists, and the limit equals f(a). Compare the left- and right-hand limits to decide whether the two-sided limit exists.</p></div></details>
-    <details class="reference-card"><summary><span>Basic trigonometric identities</span><b>03</b></summary><div class="reference-content"><p class="math-line" dir="ltr">sin²x + cos²x = 1</p><p class="math-line" dir="ltr">1 + tan²x = sec²x</p><p class="math-line" dir="ltr">1 + cot²x = csc²x</p><p class="math-line" dir="ltr">tan x = sin x / cos x</p><p>tan and sec are undefined when cos x = 0; cot and csc are undefined when sin x = 0.</p></div></details>
-    <details class="reference-card"><summary><span>Inverse functions</span><b>01 · 04</b></summary><div class="reference-content"><p>An inverse swaps a function's domain and range. The original function must be one-to-one on the chosen domain.</p><p class="math-line" dir="ltr">sin⁻¹(x): domain [−1,1], range [−π/2, π/2]</p><p class="math-line" dir="ltr">cos⁻¹(x): domain [−1,1], range [0, π]</p><p class="math-line" dir="ltr">tan⁻¹(x): domain ℝ, range (−π/2, π/2)</p><p class="math-line" dir="ltr">ln(eˣ)=x; e^(ln x)=x for x&gt;0</p></div></details>
-    <details class="reference-card"><summary><span>Differentiation rules</span><b>05</b></summary><div class="reference-content"><p class="math-line" dir="ltr">(xⁿ)′ = n xⁿ⁻¹  (f ± g)′ = f′ ± g′</p><p class="math-line" dir="ltr">(fg)′ = f′g + fg′</p><p class="math-line" dir="ltr">(f/g)′ = (f′g − fg′)/g²</p><p class="math-line" dir="ltr">(f(g(x)))′ = f′(g(x)) · g′(x)</p><p class="math-line" dir="ltr">(sin x)′ = cos x  (cos x)′ = −sin x</p><p class="math-line" dir="ltr">(eˣ)′ = eˣ  (ln x)′ = 1/x for x&gt;0</p></div></details>
+    <article><span class="lecture-no">06</span><div><h3>Advanced differentiation</h3><p>Inverse-function derivatives, implicit differentiation, parametric curves, and higher derivatives.</p></div><span class="lecture-tag">APPLICATIONS</span></article>
+    <article><span class="lecture-no">07</span><div><h3>Logarithmic differentiation &amp; Taylor series</h3><p>Logarithmic differentiation and Taylor and Maclaurin expansions.</p></div><span class="lecture-tag">SERIES</span></article>
   </div>
 </section>
 

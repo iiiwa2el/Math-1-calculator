@@ -88,3 +88,11 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 #trigGraph .tick-label{fill:#c5cad6}
 #trigGraph .function-curve{stroke-width:3.6}
 #trigGraph .axis-label{fill:#e6e8ef}
+
+/* Fit the full seven-lecture reference into the space left by the ticker. */
+.reference{padding-bottom:38px}
+.reference-grid{align-items:start}
+.reference-content h4{color:#f0f1f7;font-size:12px;margin:15px 0 5px}
+.reference-content h4:first-child{margin-top:2px}
+.tools{padding-top:44px}
+@media(max-width:800px){.tools{padding-top:48px}}
