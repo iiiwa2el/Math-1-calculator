@@ -72,3 +72,5 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 #trigGraph .function-curve{fill:none;stroke:var(--purple);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #trigGraph .axis-label{fill:#d5d7df;font:13px 'DM Mono',monospace}
 @media(max-width:800px){.graph-panel{grid-template-columns:1fr;padding:20px;gap:18px}.graph-copy h3{font-size:20px}}
+
+.tools{padding-top:58px}
