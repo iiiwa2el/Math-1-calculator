@@ -74,3 +74,17 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 @media(max-width:800px){.graph-panel{grid-template-columns:1fr;padding:20px;gap:18px}.graph-copy h3{font-size:20px}}
 
 .tools{padding-top:58px}
+
+/* Improve readability in calculation outputs and graph details without changing their dimensions. */
+.result,.graph-facts{border:1px solid #46536b}
+.result{color:#d3d8e3}
+.result .result-formula{color:#d0c7ff}
+.graph-facts{color:#e1dcff}
+.graph-panel{border-color:#3b465c}
+.graph-visual{border-color:#46536b}
+.graph-legend{color:#c4c9d5}
+#trigGraph .grid-line{stroke:#3a455b;stroke-width:1.2}
+#trigGraph .axis-line{stroke:#aeb7c8;stroke-width:1.65}
+#trigGraph .tick-label{fill:#c5cad6}
+#trigGraph .function-curve{stroke-width:3.6}
+#trigGraph .axis-label{fill:#e6e8ef}
