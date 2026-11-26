@@ -98,3 +98,24 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 @media(max-width:800px){.tools{padding-top:48px}}
 .tool-subhead{font-size:14px;color:#eef0f7;margin:16px 0 4px}
 .tool-grid{align-items:start}
+
+/* Keep the nine compact tools in a 3 x 3 grid; place the long lecture 06 card below. */
+.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+.tool-card{min-height:0;height:100%;display:flex;flex-direction:column}
+.tool-card .tool-foot{margin-top:auto}
+#implicit-tools{grid-column:1/-1}
+#implicit-tools .implicit-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:8px}
+#implicit-tools .implicit-section{min-width:0}
+#implicit-tools .parametric-section{border-left:1px solid #343b4c;padding-left:22px}
+#implicit-tools .tool-subhead{margin-top:0}
+#implicit-tools .parametric-actions{align-items:end}
+#implicit-tools .parametric-actions .calc-btn{margin-top:0}
+@media(max-width:800px){
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .tool-grid{grid-template-columns:1fr}
+  #implicit-tools{grid-column:1}
+  #implicit-tools .implicit-layout{grid-template-columns:1fr;gap:18px}
+  #implicit-tools .parametric-section{border-left:0;border-top:1px solid #343b4c;padding:18px 0 0}
+}

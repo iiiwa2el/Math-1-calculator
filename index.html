@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=seven-lecture-tools">
+  <link rel="stylesheet" href="style.css?v=compact-tool-grid">
 </head>
 <body>
 <header class="topbar">
@@ -211,15 +211,6 @@
       <div class="field-row"><div><label for="derivativeX">Point x</label><input id="derivativeX" type="number" value="2" step="any"></div><div><label for="derivativeOrder">Derivative order</label><select id="derivativeOrder"><option value="1">First derivative</option><option value="2">Second derivative</option><option value="3">Third derivative</option></select></div></div>
       <button class="calc-btn" id="differentiate">Differentiate <span>↗</span></button><div class="result" id="derivativeResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Use * for multiplication, for example (x^2+1)*sin(x).</div>
     </article>
-    <article class="tool-card" id="implicit-tools">
-      <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Implicit &amp; parametric derivatives</h3><p>Estimate slopes for a relation F(x,y)=0 or a parametric curve x(t), y(t).</p>
-      <label for="implicitExpr">Implicit relation F(x,y) = 0</label><input class="formula-input" id="implicitExpr" value="x^2 + y^2 - 25" dir="ltr" autocomplete="off">
-      <div class="field-row"><div><label for="implicitX">Point x</label><input id="implicitX" type="number" value="3" step="any"></div><div><label for="implicitY">Point y</label><input id="implicitY" type="number" value="4" step="any"></div></div>
-      <button class="calc-btn secondary-btn" id="calculateImplicit">Find implicit dy/dx <span>↗</span></button><div class="result" id="implicitResult" aria-live="polite">Your result will appear here.</div>
-      <h4 class="tool-subhead">Parametric curve</h4><div class="field-row"><div><label for="paramX">x(t)</label><input class="formula-input" id="paramX" value="t^2" dir="ltr" autocomplete="off"></div><div><label for="paramY">y(t)</label><input class="formula-input" id="paramY" value="t^3" dir="ltr" autocomplete="off"></div></div>
-      <label for="paramT">Parameter t</label><input id="paramT" type="number" value="2" step="any">
-      <button class="calc-btn" id="calculateParametric">Find parametric dy/dx <span>↗</span></button><div class="result" id="parametricResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Uses numerical slopes near the chosen point; for parametric inputs, write the parameter as t.</div>
-    </article>
     <article class="tool-card" id="log-diff-tools">
       <div class="tool-top"><span class="tool-number">07 / LECTURE 07</span><span class="tool-icon">y′/y</span></div><h3>Logarithmic differentiation</h3><p>Use d/dx[ln|y|] = y′/y to differentiate products, quotients, and variable powers.</p>
       <label for="logDiffExpr">y = f(x)</label><input class="formula-input" id="logDiffExpr" value="x^sin(x)" dir="ltr" autocomplete="off">
@@ -232,6 +223,21 @@
       <div class="field-row"><div><label for="seriesCenter">Expansion center a</label><input id="seriesCenter" type="number" value="0" step="any"></div><div><label for="seriesOrder">Polynomial order</label><select id="seriesOrder"><option value="1">1st order</option><option value="2">2nd order</option><option value="3" selected>3rd order</option><option value="4">4th order</option><option value="5">5th order</option></select></div></div>
       <label for="seriesTarget">Estimate f(x) at</label><input id="seriesTarget" type="number" value="1" step="any">
       <button class="calc-btn" id="calculateSeries">Build Taylor polynomial <span>↗</span></button><div class="result" id="seriesResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">The polynomial is a local approximation; accuracy depends on the function, center, and order.</div>
+    </article>
+    <article class="tool-card" id="implicit-tools">
+      <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Implicit &amp; parametric derivatives</h3><p>Estimate slopes for a relation F(x,y)=0 or a parametric curve x(t), y(t).</p>
+      <div class="implicit-layout">
+        <section class="implicit-section" aria-label="Implicit differentiation">
+          <label for="implicitExpr">Implicit relation F(x,y) = 0</label><input class="formula-input" id="implicitExpr" value="x^2 + y^2 - 25" dir="ltr" autocomplete="off">
+          <div class="field-row"><div><label for="implicitX">Point x</label><input id="implicitX" type="number" value="3" step="any"></div><div><label for="implicitY">Point y</label><input id="implicitY" type="number" value="4" step="any"></div></div>
+          <button class="calc-btn secondary-btn" id="calculateImplicit">Find implicit dy/dx <span>↗</span></button><div class="result" id="implicitResult" aria-live="polite">Your result will appear here.</div>
+        </section>
+        <section class="implicit-section parametric-section" aria-label="Parametric differentiation">
+          <h4 class="tool-subhead">Parametric curve</h4><div class="field-row"><div><label for="paramX">x(t)</label><input class="formula-input" id="paramX" value="t^2" dir="ltr" autocomplete="off"></div><div><label for="paramY">y(t)</label><input class="formula-input" id="paramY" value="t^3" dir="ltr" autocomplete="off"></div></div>
+          <div class="field-row parametric-actions"><div><label for="paramT">Parameter t</label><input id="paramT" type="number" value="2" step="any"></div><button class="calc-btn" id="calculateParametric">Find parametric dy/dx <span>↗</span></button></div>
+          <div class="result" id="parametricResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Uses numerical slopes near the chosen point; for parametric inputs, write the parameter as t.</div>
+        </section>
+      </div>
     </article>
   </div>
   <section class="graph-panel" id="graphs" aria-labelledby="graph-heading">
