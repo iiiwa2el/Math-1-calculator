@@ -12,7 +12,7 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 .orbit{border-color:#292f3e}
 .card-back{background:#202638;color:#c0b5ff}
 .float-chip.chip-b{background:#202638;color:#c0b5ff}
-.ticker{background:#c9ed58;color:#28321b}
+.ticker{background:var(--purple);color:#0d111b}.ticker b{color:#0d111b}
 .tool-card{background:#171c29;border-color:var(--line)}
 .tool-icon,.secondary-btn{background:#292443;color:#c0b5ff}
 .secondary-btn:hover{background:#38305c}
