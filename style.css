@@ -2,7 +2,7 @@
 @media(max-width:1220px){.hero,.section,.bottom-banner,footer{margin-right:5.5%;margin-left:5.5%}.hero{padding-top:65px}}@media(max-width:800px){.topbar{height:67px;padding:0 5%}.topbar nav{gap:15px;font-size:11px}.top-cta{font-size:10px;padding:8px 10px}.hero{grid-template-columns:1fr;padding-top:52px;gap:12px}.hero h1{font-size:43px}.hero-art{height:280px}.orbit{width:270px;height:270px}.orbit-two{width:210px;height:210px}.tool-grid{grid-template-columns:1fr}.tool-card{min-height:unset}.tool-card p{min-height:unset}.tools{padding-top:58px}.lectures{padding:48px 0 55px}.ticker{gap:17px;font-size:8px}.bottom-banner{padding:28px 25px;gap:15px}.banner-right{width:48%}.banner-star{left:20%}footer{gap:10px;flex-wrap:wrap}footer>span:nth-child(2){display:none}}@media(max-width:450px){.topbar nav a:nth-child(2){display:none}.brand{font-size:15px}.hero h1{font-size:38px}.section-head h2{font-size:25px}.lecture-list article{grid-template-columns:35px 1fr;gap:10px}.lecture-tag{display:none}.bottom-banner{display:block}.banner-right{width:90%;margin-top:17px}.banner-star{left:0;font-size:130px}.ticker{gap:11px;letter-spacing:.4px}}
 
 /* Dark theme */
-:root{color-scheme:dark;--paper:#0d111b;--line:#292f3e;--purple:#a394ff}
+:root{color-scheme:dark;--paper:#0d111b;--line:#292f3e;--purple:#a394ff;--lime:var(--purple)}
 body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 .topbar{background:rgba(13,17,27,.93)}
 .brand small,.topbar nav,.eyebrow,.tool-number,.tool-card p,.tool-card label,.tool-foot,.scope-note,.lecture-count,.lecture-list p,.lecture-tag,footer{color:#a2a7b5}
@@ -12,6 +12,7 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 .orbit{border-color:#292f3e}
 .card-back{background:#202638;color:#c0b5ff}
 .float-chip.chip-b{background:#202638;color:#c0b5ff}
+.chip-a{color:#0d111b}
 .ticker{background:var(--purple);color:#0d111b}.ticker b{color:#0d111b}
 .tool-card{background:#171c29;border-color:var(--line)}
 .tool-icon,.secondary-btn{background:#292443;color:#c0b5ff}
@@ -68,6 +69,6 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 #trigGraph .grid-line{stroke:#293142;stroke-width:1}
 #trigGraph .axis-line{stroke:#8990a1;stroke-width:1.35}
 #trigGraph .tick-label{fill:#a2a7b5;font:12px 'DM Mono',monospace}
-#trigGraph .function-curve{fill:none;stroke:#c9ed58;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#trigGraph .function-curve{fill:none;stroke:var(--purple);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #trigGraph .axis-label{fill:#d5d7df;font:13px 'DM Mono',monospace}
 @media(max-width:800px){.graph-panel{grid-template-columns:1fr;padding:20px;gap:18px}.graph-copy h3{font-size:20px}}
