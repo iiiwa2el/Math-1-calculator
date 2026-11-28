@@ -486,3 +486,72 @@ document.querySelectorAll('.formula-input').forEach(input=>input.addEventListene
     if(button)button.click();
   }
 }));
+
+// Add photo and image-upload controls to every calculator card without
+// replacing the editable formula fields or their suggested-function pickers.
+function addQuestionImageControls(target, insertAfter) {
+  if (!target || target.querySelector(':scope > .question-image-tools')) return;
+  const widget=document.createElement('div');
+  widget.className='question-image-tools';
+  const heading=document.createElement('span');
+  heading.className='question-image-heading';
+  heading.textContent='Question image';
+  const actions=document.createElement('div');
+  actions.className='question-image-actions';
+  const cameraInput=document.createElement('input');
+  cameraInput.type='file'; cameraInput.accept='image/*'; cameraInput.capture='environment';
+  cameraInput.className='question-image-input'; cameraInput.tabIndex=-1; cameraInput.setAttribute('aria-label','Take a photo of the question');
+  const uploadInput=document.createElement('input');
+  uploadInput.type='file'; uploadInput.accept='image/*';
+  uploadInput.className='question-image-input'; uploadInput.tabIndex=-1; uploadInput.setAttribute('aria-label','Upload a question image');
+  const takeButton=document.createElement('button');
+  takeButton.type='button'; takeButton.className='question-image-button'; takeButton.textContent='Take a photo';
+  takeButton.addEventListener('click',()=>cameraInput.click());
+  const uploadButton=document.createElement('button');
+  uploadButton.type='button'; uploadButton.className='question-image-button'; uploadButton.textContent='Upload image';
+  uploadButton.addEventListener('click',()=>uploadInput.click());
+  actions.append(takeButton,uploadButton);
+  const preview=document.createElement('div');
+  preview.className='question-image-preview'; preview.hidden=true;
+  const thumbnail=document.createElement('img'); thumbnail.alt='Preview of the attached math question';
+  const filename=document.createElement('span'); filename.className='question-image-filename';
+  const removeButton=document.createElement('button'); removeButton.type='button'; removeButton.className='question-image-remove'; removeButton.textContent='Remove';
+  removeButton.setAttribute('aria-label','Remove the attached question image');
+  preview.append(thumbnail,filename,removeButton);
+  let objectUrl='';
+  const clearImage=()=>{
+    if(objectUrl)URL.revokeObjectURL(objectUrl);
+    objectUrl=''; thumbnail.removeAttribute('src'); filename.textContent='';
+    cameraInput.value=''; uploadInput.value=''; preview.hidden=true;
+  };
+  const showImage=(event)=>{
+    const file=event.target.files?.[0];
+    if(!file)return;
+    if(!file.type.startsWith('image/')){clearImage();filename.textContent='Please choose an image file.';preview.hidden=false;return;}
+    if(objectUrl)URL.revokeObjectURL(objectUrl);
+    objectUrl=URL.createObjectURL(file); thumbnail.src=objectUrl;
+    filename.textContent=`${file.name} · attached on this device`;
+    preview.hidden=false;
+  };
+  cameraInput.addEventListener('change',showImage);
+  uploadInput.addEventListener('change',showImage);
+  removeButton.addEventListener('click',clearImage);
+  const note=document.createElement('small');
+  note.className='question-image-note';
+  note.textContent='Image stays on this device. Enter the question values below to calculate.';
+  widget.append(heading,actions,cameraInput,uploadInput,preview,note);
+  if(insertAfter?.parentNode)insertAfter.after(widget); else target.prepend(widget);
+}
+
+document.querySelectorAll('.tool-card').forEach(card=>{
+  if(card.id==='implicit-tools'){
+    card.querySelectorAll('.implicit-section').forEach(section=>{
+      const heading=section.querySelector('.tool-subhead');
+      const firstLabel=section.querySelector('label');
+      addQuestionImageControls(section,heading||null);
+      if(!heading&&firstLabel)firstLabel.before(section.querySelector('.question-image-tools'));
+    });
+    return;
+  }
+  addQuestionImageControls(card,card.querySelector(':scope > p'));
+});
