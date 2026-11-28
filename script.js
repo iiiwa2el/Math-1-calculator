@@ -489,6 +489,9 @@ document.querySelectorAll('.formula-input').forEach(input=>input.addEventListene
 
 // Add photo and image-upload controls to every calculator card without
 // replacing the editable formula fields or their suggested-function pickers.
+const questionImages = new WeakMap();
+const MAX_QUESTION_IMAGE_BYTES = 20 * 1024 * 1024;
+
 function addQuestionImageControls(target, insertAfter) {
   if (!target || target.querySelector(':scope > .question-image-tools')) return;
   const widget=document.createElement('div');
@@ -521,14 +524,21 @@ function addQuestionImageControls(target, insertAfter) {
   let objectUrl='';
   const clearImage=()=>{
     if(objectUrl)URL.revokeObjectURL(objectUrl);
+    questionImages.delete(widget);
     objectUrl=''; thumbnail.removeAttribute('src'); filename.textContent='';
     cameraInput.value=''; uploadInput.value=''; preview.hidden=true;
   };
   const showImage=(event)=>{
     const file=event.target.files?.[0];
     if(!file)return;
-    if(!file.type.startsWith('image/')){clearImage();filename.textContent='Please choose an image file.';preview.hidden=false;return;}
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+      clearImage();filename.textContent='Please choose a JPG, PNG, or WebP image.';preview.hidden=false;return;
+    }
+    if(file.size>MAX_QUESTION_IMAGE_BYTES){
+      clearImage();filename.textContent='This image is too large. Choose one under 20 MB.';preview.hidden=false;return;
+    }
     if(objectUrl)URL.revokeObjectURL(objectUrl);
+    questionImages.set(widget,file);
     objectUrl=URL.createObjectURL(file); thumbnail.src=objectUrl;
     filename.textContent=`${file.name} · attached on this device`;
     preview.hidden=false;
@@ -538,7 +548,7 @@ function addQuestionImageControls(target, insertAfter) {
   removeButton.addEventListener('click',clearImage);
   const note=document.createElement('small');
   note.className='question-image-note';
-  note.textContent='Image stays on this device. Enter the question values below to calculate.';
+  note.textContent='When the AI service is connected, clicking a calculator button sends this image and the values in this card for solving.';
   widget.append(heading,actions,cameraInput,uploadInput,preview,note);
   if(insertAfter?.parentNode)insertAfter.after(widget); else target.prepend(widget);
 }
@@ -555,3 +565,100 @@ document.querySelectorAll('.tool-card').forEach(card=>{
   }
   addQuestionImageControls(card,card.querySelector(':scope > p'));
 });
+
+// If a photo is attached, send it to the vision model instead of running the
+// typed-expression calculator. Without a photo, the original calculator runs.
+function imageToDataUrl(file) {
+  return new Promise((resolve,reject)=>{
+    createImageBitmap(file).then(bitmap=>{
+      const maxEdge=1800;
+      const scale=Math.min(1,maxEdge/Math.max(bitmap.width,bitmap.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+      canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+      const context=canvas.getContext('2d');
+      if(!context){bitmap.close();reject(new Error('This browser could not prepare the image.'));return;}
+      context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+      canvas.toBlob(async blob=>{
+        if(!blob){reject(new Error('This image could not be prepared. Try a JPG or PNG.'));return;}
+        if(blob.size>3_700_000){reject(new Error('The image is still too large after compression. Crop it or take a closer photo.'));return;}
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result);
+        reader.onerror=()=>reject(new Error('This image could not be read.'));
+        reader.readAsDataURL(blob);
+      },'image/jpeg',0.9);
+    }).catch(()=>reject(new Error('This image could not be opened. Try a JPG, PNG, or WebP image.')));
+  });
+}
+
+function questionContext(button, host) {
+  const card=button.closest('.tool-card');
+  const title=card?.querySelector('h3')?.textContent.trim()||'Mathematics 1 question';
+  const subtopic=host.querySelector('.tool-subhead')?.textContent.trim();
+  const fields=[...host.querySelectorAll('input:not([type="file"]):not([type="hidden"]):not(.formula-picker), select:not(.formula-picker), textarea')]
+    .map(field=>{
+      const label=field.labels?.[0]?.textContent.trim()||field.id||'Value';
+      const value=(field.value||'').trim();
+      return value?`${label}: ${value}`:'';
+    }).filter(Boolean);
+  return [
+    `Tool: ${title}${subtopic?` — ${subtopic}`:''}`,
+    `Requested task: ${button.textContent.replace('↗','').trim()}`,
+    fields.length?`Values already entered in the card:\n${fields.join('\n')}`:'',
+    'Solve the math question shown in the attached image. First read it carefully; if any symbol or value is unclear, say exactly what needs a clearer photo. Give the final answer and short, ordered calculation steps in English. Use plain text, put each step on its own line, and do not use markdown tables or code fences.'
+  ].filter(Boolean).join('\n\n');
+}
+
+document.addEventListener('click',async event=>{
+  const button=event.target.closest?.('.calc-btn');
+  if(!button)return;
+  const host=button.closest('.implicit-section')||button.closest('.tool-card');
+  const imageWidget=host?.querySelector(':scope > .question-image-tools');
+  const file=imageWidget&&questionImages.get(imageWidget);
+  if(!file)return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const result=host.querySelector('.result');
+  if(!result)return;
+  const endpoint=window.MATH_ONE_AI_ENDPOINT;
+  if(!endpoint){
+    result.textContent='AI photo solving is not connected yet. The AI service must be deployed and its URL added to ai-config.js. You can still solve by typing the expression below.';
+    return;
+  }
+
+  button.disabled=true;
+  button.setAttribute('aria-busy','true');
+  result.textContent='Reading the question and working through the solution…';
+  try{
+    const image=await imageToDataUrl(file);
+    const response=await fetch(endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({image,question:questionContext(button,host)}),
+      signal:AbortSignal.timeout(90000)
+    });
+    const payload=await response.json().catch(()=>({}));
+    if(!response.ok){
+      const messages={
+        413:'This image is too large to send. Crop it or take a closer photo.',
+        429:'The AI service is busy or has reached its request limit. Wait a little, then try again.',
+        503:'The AI service is temporarily unavailable. Try again in a moment.'
+      };
+      throw new Error(messages[response.status]||payload.error||'The AI could not solve this image. Try a clearer photo.');
+    }
+    if(!payload.solution)throw new Error('The AI service returned an empty answer. Try again.');
+    result.textContent=payload.solution;
+    result.classList.add('ai-solution');
+  }catch(error){
+    result.textContent=error.name==='TimeoutError'
+      ?'The AI took too long to answer. Try again with a smaller or clearer photo.'
+      :error.message==='Failed to fetch'
+        ?'Could not connect to the AI service. Check its deployment URL and your internet connection.'
+        :error.message||'The AI could not solve this image. Try again.';
+  }finally{
+    button.disabled=false;
+    button.removeAttribute('aria-busy');
+  }
+},true);

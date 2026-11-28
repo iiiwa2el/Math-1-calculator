@@ -1,0 +1,1 @@
+// Set this to the public URL of the deployed Cloudflare Worker, ending in /solve.\n// This URL is public configuration. Never put API tokens or passwords here.\nwindow.MATH_ONE_AI_ENDPOINT = 'https://math-one-image-solver.waelaboelgheit.workers.dev/solve';\n
