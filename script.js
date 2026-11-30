@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number.isFinite(n) ? Number(n.toPrecision(8)).toString() : 'undefined';
-const show = (id, text) => { const node = $(id); if (node) node.textContent = text; };
+const show = (id, text) => { const node = $(id); if (node) { node.classList.remove('solution-result'); node.textContent = text; } };
 const readNum = (id) => { const raw=$(id).value.trim(); const n=Number(raw); if(raw===''||!Number.isFinite(n))throw new Error('Please enter a valid number.'); return n; };
 
 // A small real-valued expression parser keeps the calculators dependency-free.
@@ -230,12 +230,113 @@ function tendsUnbounded(values) {
 }
 function close(a,b,tol=1e-4){ return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol*(1+Math.max(Math.abs(a),Math.abs(b))); }
 
+function showSolution(id, answer, steps, check) {
+  const root = $(id);
+  if (!root) return;
+  root.replaceChildren();
+  root.classList.add('solution-result');
+
+  const answerBox = document.createElement('div');
+  answerBox.className = 'solution-answer';
+  answerBox.textContent = answer;
+  root.append(answerBox);
+
+  const details = document.createElement('details');
+  details.className = 'solution-details';
+  const summary = document.createElement('summary');
+  summary.textContent = 'See the steps & check your answer';
+  details.append(summary);
+
+  const body = document.createElement('div');
+  body.className = 'solution-body';
+  const list = document.createElement('ol');
+  list.className = 'solution-steps';
+  for (const step of steps) {
+    const item = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = step.title;
+    item.append(title);
+    if (step.text) {
+      const text = document.createElement('p');
+      text.textContent = step.text;
+      item.append(text);
+    }
+    if (step.math) {
+      const math = document.createElement('code');
+      math.textContent = step.math;
+      item.append(math);
+    }
+    list.append(item);
+  }
+  body.append(list);
+
+  const checkPanel = document.createElement('div');
+  checkPanel.className = 'solution-check';
+  const checkTitle = document.createElement('strong');
+  checkTitle.textContent = 'Check your work';
+  const checkPrompt = document.createElement('label');
+  checkPrompt.textContent = check.prompt || 'Enter your final answer';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.autocomplete = 'off';
+  input.placeholder = check.placeholder || 'Type your answer';
+  input.setAttribute('aria-label', check.prompt || 'Enter your final answer');
+  const hint = document.createElement('small');
+  hint.className = 'solution-check-hint';
+  hint.textContent = 'Checks your final answer; expressions are evaluated at the selected point.';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'check-answer-btn';
+  button.textContent = 'Check answer';
+  const feedback = document.createElement('p');
+  feedback.className = 'answer-feedback';
+  feedback.setAttribute('aria-live', 'polite');
+  input.addEventListener('keydown', event => { if (event.key === 'Enter') button.click(); });
+  button.addEventListener('click', () => {
+    const raw = input.value.trim();
+    if (!raw) {
+      feedback.className = 'answer-feedback';
+      feedback.textContent = 'Enter your answer first.';
+      return;
+    }
+    let correct = false;
+    let shown = '';
+    try {
+      if (check.kind === 'choice') {
+        const clean = raw.toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, ' ');
+        correct = check.accepted.some(value => clean === value.toLowerCase());
+        shown = `The calculated classification is “${check.expectedText || check.accepted[0]}”. Review the conditions in the steps.`;
+      } else {
+        const parsed = parseExpression(raw.replace(/[−–]/g, '-'));
+        const actual = evaluate(parsed, check.x ?? 0, check.y ?? 0);
+        correct = close(actual, check.value, check.tolerance ?? 1e-4);
+        shown = `Your answer evaluates to ${fmt(actual)}; the calculated value is ${fmt(check.value)}.`;
+      }
+      feedback.className = `answer-feedback ${correct ? 'is-correct' : 'is-incorrect'}`;
+      feedback.textContent = correct
+        ? 'Correct. Open the steps above to review why.'
+        : `Not quite. ${shown || 'Review the result and the steps above, then try again.'}`;
+    } catch (error) {
+      feedback.className = 'answer-feedback is-incorrect';
+      feedback.textContent = `I could not read that answer: ${error.message}`;
+    }
+  });
+  checkPanel.append(checkTitle, checkPrompt, input, hint, button, feedback);
+  body.append(checkPanel);
+  details.append(body);
+  root.append(details);
+}
+
 // LECTURE 01: compositions, a pointwise domain check, and a numerical parity hint.
 if ($('composeFunctions')) $('composeFunctions').addEventListener('click',()=>{
   try {
     const f=parseExpression($('composeF').value),g=parseExpression($('composeG').value),x=readNum('composeX');
-    const fg=evaluate(f,evaluate(g,x)),gf=evaluate(g,evaluate(f,x));
-    show('composeResult',`f(g(${fmt(x)})) ≈ ${fmt(fg)}\ng(f(${fmt(x)})) ≈ ${fmt(gf)}`);
+    const gx=evaluate(g,x),fx=evaluate(f,x),fg=evaluate(f,gx),gf=evaluate(g,fx);
+    showSolution('composeResult',`f(g(${fmt(x)})) ≈ ${fmt(fg)}\ng(f(${fmt(x)})) ≈ ${fmt(gf)}`,[
+      {title:'Evaluate the inside function first',text:'For f(g(x)), calculate g(x) before substituting into f.',math:`g(${fmt(x)}) = ${fmt(gx)}`},
+      {title:'Substitute into the outside function',text:'Use the value from the previous step as the input to f.',math:`f(${fmt(gx)}) = ${fmt(fg)}`},
+      {title:'Check the reverse order',text:'Composition order matters: g(f(x)) is a separate calculation.',math:`f(${fmt(x)}) = ${fmt(fx)};  g(${fmt(fx)}) = ${fmt(gf)}`}
+    ],{prompt:`Enter f(g(${fmt(x)}))`,value:fg,x});
   } catch(e) { show('composeResult',e.message); }
 });
 if ($('checkFunction')) $('checkFunction').addEventListener('click',()=>{
@@ -249,7 +350,12 @@ if ($('checkFunction')) $('checkFunction').addEventListener('click',()=>{
     let low=Infinity,high=-Infinity,count=0;
     for(let i=0;i<=500;i++){const t=min+(max-min)*i/500;try{const v=evaluate(node,t);low=Math.min(low,v);high=Math.max(high,v);count++;}catch{}}
     const restrictions=domainRestrictions(node);
-    show('functionResult',`f(${fmt(x)}) = ${fmt(value)}; x is in the domain.\nApproximate range on [${fmt(min)}, ${fmt(max)}]: ${count?`[${fmt(low)}, ${fmt(high)}]`:'No defined values'} (numerical samples).\n${parity} (numerical check).\n${restrictions.length?`Domain restrictions: ${restrictions.join(', ')}`:'No domain restrictions detected in the expression.'}`);
+    showSolution('functionResult',`f(${fmt(x)}) = ${fmt(value)}; x is in the domain.\nApproximate range on [${fmt(min)}, ${fmt(max)}]: ${count?`[${fmt(low)}, ${fmt(high)}]`:'No defined values'} (numerical samples).\n${parity} (numerical check).\n${restrictions.length?`Domain restrictions: ${restrictions.join(', ')}`:'No domain restrictions detected in the expression.'}`,[
+      {title:'Check the selected input',text:'Evaluate the expression at the chosen x and verify that its domain restrictions are satisfied.',math:`f(${fmt(x)}) = ${fmt(value)}`},
+      {title:'Estimate the range on the interval',text:'Sample the function across the selected interval and record the smallest and largest defined outputs.',math:`x ∈ [${fmt(min)}, ${fmt(max)}]; sampled range ≈ ${count?`[${fmt(low)}, ${fmt(high)}]`:'no defined values'}`},
+      {title:'Check symmetry',text:'Compare f(x) with f(−x) at several sample points. This is a numerical check, not a proof.',math:parity},
+      {title:'Review domain restrictions',text:restrictions.length?restrictions.join('; '):'No restrictions were detected by the supported rules.'}
+    ],{prompt:`Enter f(${fmt(x)})`,value,x});
   } catch(e) { show('functionResult',`The value is outside the domain or the expression is incomplete: ${e.message}`); }
 });
 
@@ -258,17 +364,35 @@ if ($('findLimit')) $('findLimit').addEventListener('click',()=>{
   try {
     const node=parseExpression($('limitExpr').value),at=readNum('limitAt'),side=$('limitSide').value;
     if(side==='posInf'||side==='negInf'){
-      const sign=side==='posInf'?1:-1,vals=[];
-      for(const n of [100,1000,10000]){try{vals.push(evaluate(node,sign*n));}catch{}}
+      const sign=side==='posInf'?1:-1,rows=[];
+      for(const n of [100,1000,10000]){try{rows.push({x:sign*n,value:evaluate(node,sign*n)});}catch{rows.push({x:sign*n,value:null});}}
+      const vals=rows.filter(row=>row.value!==null).map(row=>row.value);
       if(!vals.length) throw new Error('The expression is undefined for large values.');
-      show('limitResult',`As x → ${side==='posInf'?'+∞':'−∞'}: f(x) ≈ ${vals.map(fmt).join(' ← ')}\nLast estimate: ${fmt(vals.at(-1))} (numerical estimate)`); return;
+      const target=vals.at(-1),direction=side==='posInf'?'+∞':'−∞';
+      showSolution('limitResult',`As x → ${direction}: f(x) ≈ ${vals.map(fmt).join(' ← ')}\nLast estimate: ${fmt(target)} (numerical estimate)`,[
+        {title:'Use larger inputs',text:'For a limit at infinity, test the function at inputs whose magnitude keeps growing.',math:rows.map(row=>`f(${fmt(row.x)}) ≈ ${row.value===null?'undefined':fmt(row.value)}`).join('   →   ')},
+        {title:'Read the trend',text:'Compare the last values to see whether they approach a finite number or grow. Samples suggest a limit but do not prove it.'}
+      ],{prompt:'Enter the estimated limit',value:target}); return;
     }
-    const left=side==='right'?null:estimateSide(node,at,'left');
-    const right=side==='left'?null:estimateSide(node,at,'right');
-    if(side==='left') show('limitResult',left===null?'The left-hand limit is undefined.':`From the left: f(x) ≈ ${fmt(left)} (numerical estimate)`);
-    else if(side==='right') show('limitResult',right===null?'The right-hand limit is undefined.':`From the right: f(x) ≈ ${fmt(right)} (numerical estimate)`);
-    else if(left===null||right===null) show('limitResult',`From the left: ${left===null?'undefined':fmt(left)}\nFrom the right: ${right===null?'undefined':fmt(right)}\nThe limit cannot be confirmed numerically.`);
-    else show('limitResult',`From the left: ${fmt(left)} · From the right: ${fmt(right)}\n${close(left,right)?`The limit appears to exist ≈ ${fmt((left+right)/2)}`:'The values differ; the two-sided limit likely does not exist.'}`);
+    const scale=Math.max(1,Math.abs(at));
+    const makeRows=direction=>[1e-3,1e-4,1e-5,1e-6].map(factor=>{const h=factor*scale,xx=at+(direction==='left'?-h:h);try{return{x:xx,value:evaluate(node,xx)}}catch{return{x:xx,value:null}}});
+    const leftRows=side==='right'?[]:makeRows('left'),rightRows=side==='left'?[]:makeRows('right');
+    const leftVals=leftRows.filter(row=>row.value!==null).map(row=>row.value),rightVals=rightRows.filter(row=>row.value!==null).map(row=>row.value);
+    const left=leftVals.length?leftVals.at(-1):null,right=rightVals.length?rightVals.at(-1):null;
+    if(side==='left'&&left===null)throw new Error('The left-hand limit could not be estimated for this expression.');
+    if(side==='right'&&right===null)throw new Error('The right-hand limit could not be estimated for this expression.');
+    let answer,check;
+    if(side==='left'){answer=`From the left: f(x) ≈ ${fmt(left)} (numerical estimate)`;check={prompt:'Enter the left-hand limit estimate',value:left};}
+    else if(side==='right'){answer=`From the right: f(x) ≈ ${fmt(right)} (numerical estimate)`;check={prompt:'Enter the right-hand limit estimate',value:right};}
+    else if(left===null||right===null){answer=`From the left: ${left===null?'undefined':fmt(left)}\nFrom the right: ${right===null?'undefined':fmt(right)}\nThe limit cannot be confirmed numerically.`;check={kind:'choice',prompt:'What can be concluded from these estimates?',accepted:['cannot determine','cannot be confirmed','not enough information'],expectedText:'cannot be confirmed from the samples'};}
+    else if(close(left,right)){const estimate=(left+right)/2;answer=`From the left: ${fmt(left)} · From the right: ${fmt(right)}\nThe limit appears to exist ≈ ${fmt(estimate)}`;check={prompt:'Enter the estimated two-sided limit',value:estimate};}
+    else {answer=`From the left: ${fmt(left)} · From the right: ${fmt(right)}\nThe values differ; the two-sided limit likely does not exist.`;check={kind:'choice',prompt:'Does the two-sided limit exist?',accepted:['no','no limit','dne','does not exist']};}
+    let direct;try{direct=`Direct substitution gives f(${fmt(at)}) = ${fmt(evaluate(node,at))}.`}catch{direct=`Direct substitution at x = ${fmt(at)} is undefined; a limit may still exist.`;}
+    const steps=[{title:'Start with direct substitution',text:direct},{title:'Approach from the selected side(s)',text:'Evaluate the expression at nearby x-values. The gap from a shrinks by a factor of 10 each time.'}];
+    if(leftRows.length)steps.push({title:'Values from the left',math:leftRows.map(row=>`${fmt(row.x)} → ${row.value===null?'undefined':fmt(row.value)}`).join('   ·   ')});
+    if(rightRows.length)steps.push({title:'Values from the right',math:rightRows.map(row=>`${fmt(row.x)} → ${row.value===null?'undefined':fmt(row.value)}`).join('   ·   ')});
+    steps.push({title:'Compare the trend',text:'Matching one-sided values support the estimate; different values suggest the two-sided limit does not exist. Numerical samples are evidence, not an algebraic proof.'});
+    showSolution('limitResult',answer,steps,check);
   } catch(e) { show('limitResult',e.message); }
 });
 if ($('checkContinuity')) $('checkContinuity').addEventListener('click',()=>{
@@ -284,7 +408,12 @@ if ($('checkContinuity')) $('checkContinuity').addEventListener('click',()=>{
     else if(at===null) verdict='The limit appears to exist, but f(a) is undefined: a possible removable discontinuity.';
     else if(close(left,at)&&close(right,at)) verdict='The function appears continuous at this point.';
     else verdict='The limit appears to exist but differs from f(a): a possible removable discontinuity.';
-    show('continuityResult',`f(a): ${at===null?'undefined':fmt(at)} · From the left: ${left===null?'undefined':fmt(left)} · From the right: ${right===null?'undefined':fmt(right)}\n${verdict}`);
+    const category=verdict.includes('continuous at this point')?'continuous':verdict.includes('jump')?'jump discontinuity':verdict.includes('infinite discontinuity')?'infinite discontinuity':verdict.includes('removable discontinuity')?'removable discontinuity':'cannot be classified from the samples';
+    showSolution('continuityResult',`f(a): ${at===null?'undefined':fmt(at)} · From the left: ${left===null?'undefined':fmt(left)} · From the right: ${right===null?'undefined':fmt(right)}\n${verdict}`,[
+      {title:'Find the function value',text:at===null?'The function is undefined at a.':'Substitute x = a into the original function.',math:`f(${fmt(a)}) = ${at===null?'undefined':fmt(at)}`},
+      {title:'Estimate both one-sided limits',text:'Use values close to a from the left and from the right.',math:`Left ≈ ${left===null?'undefined':fmt(left)}; right ≈ ${right===null?'undefined':fmt(right)}`},
+      {title:'Apply the continuity test',text:'A function is continuous at a when f(a) exists, both one-sided limits agree, and their common value equals f(a).',math:verdict}
+    ],{kind:'choice',prompt:'Classify the behavior',accepted:category==='continuous'?['continuous','continuous at a','continuous at this point']:category==='jump discontinuity'?['jump','jump discontinuity']:category==='infinite discontinuity'?['infinite','infinite discontinuity']:category==='removable discontinuity'?['removable','removable discontinuity']:['cannot determine','cannot be classified'],expectedText:category});
   } catch(e) { show('continuityResult',e.message); }
 });
 
@@ -293,7 +422,12 @@ if ($('calculateTrans')) $('calculateTrans').addEventListener('click',()=>{
   try {
     const type=$('transType').value,unit=$('transUnit').value;const original=readNum('transValue');let x=original;
     if(['sin','cos','tan','cot','sec','csc'].includes(type)&&unit==='deg')x=x*Math.PI/180;
-    const value=applyFunction(type,x);show('transResult',`${type}(${fmt(original)}) ≈ ${fmt(value)}${['sin','cos','tan','cot','sec','csc'].includes(type)?` · angle ${unit==='deg'?'in degrees':'in radians'}`:''}`);
+    const value=applyFunction(type,x),isTrig=['sin','cos','tan','cot','sec','csc'].includes(type);
+    showSolution('transResult',`${type}(${fmt(original)}) ≈ ${fmt(value)}${isTrig?` · angle ${unit==='deg'?'in degrees':'in radians'}`:''}`,[
+      {title:'Identify the function and input',text:`The selected function is ${type}. Check that the input is in its real domain.`},
+      ...(isTrig&&unit==='deg'?[{title:'Convert degrees to radians',text:'The calculator evaluates trigonometric functions in radians.',math:`${fmt(original)}° × π/180 ≈ ${fmt(x)} rad`}]:[]),
+      {title:'Evaluate the function',text:'Apply the selected trigonometric, exponential, or hyperbolic function.',math:`${type}(${fmt(x)}) ≈ ${fmt(value)}`}
+    ],{prompt:'Enter the numerical result',value});
   } catch(e) { show('transResult',e.message); }
 });
 
@@ -331,7 +465,12 @@ if ($('calculateInverse')) $('calculateInverse').addEventListener('click',()=>{
     else if(type==='asech'){if(x<=0||x>1)throw new Error('sech⁻¹(x) requires 0 < x ≤ 1.');y=Math.acosh(1/x);}
     else if(type==='acsch'){if(x===0)throw new Error('csch⁻¹(0) is undefined.');y=Math.asinh(1/x);}
     if(!Number.isFinite(y))throw new Error('The result is not a real number.');
-    show('inverseResult',type==='linearInv'||type==='powerInv'?`${formula}\nf⁻¹(${fmt(x)}) ≈ ${fmt(y)}`:`${formula} at x = ${fmt(x)} ≈ ${fmt(y)}${['asin','acos','atan','acot','asec','acsc'].includes(type)?` ${unit==='deg'?'°':'rad'}`:''}`);
+    const inverseAnswer=type==='linearInv'||type==='powerInv'?`${formula}\nf⁻¹(${fmt(x)}) ≈ ${fmt(y)}`:`${formula} at x = ${fmt(x)} ≈ ${fmt(y)}${['asin','acos','atan','acot','asec','acsc'].includes(type)?` ${unit==='deg'?'°':'rad'}`:''}`;
+    showSolution('inverseResult',inverseAnswer,[
+      {title:'Choose the inverse operation',text:'Undo the original function using its inverse rule. For even powers, use the principal branch.'},
+      {title:'Check the allowed input',text:'Apply the domain condition for the selected inverse before calculating.',math:formula},
+      {title:'Substitute and evaluate',text:'Use the entered value in the inverse rule.',math:`f⁻¹(${fmt(x)}) ≈ ${fmt(y)}${['asin','acos','atan','acot','asec','acsc'].includes(type)?` ${unit==='deg'?'°':'rad'}`:''}`}
+    ],{prompt:'Enter the inverse value',value:y});
   } catch(e) { show('inverseResult',e.message); }
 });
 
@@ -342,7 +481,21 @@ if ($('differentiate')) $('differentiate').addEventListener('click',()=>{
     let d=node;
     for(let i=0;i<order;i++){const stepRules=new Set();d=simplify(derivative(d,stepRules));stepRules.forEach(rule=>rules.add(rule));}
     const value=evaluate(d,x),symbol=`f${'′'.repeat(order)}`;
-    show('derivativeResult',`${symbol}(x) = ${printExpr(d)}\n${symbol}(${fmt(x)}) = ${fmt(value)}\nRules used: ${[...rules].join(', ')||'derivative of a constant'}`);
+    const ruleNotes={
+      'Power rule':'For xⁿ, bring n down and reduce the exponent by one.',
+      'Sum and difference rules':'Differentiate each term separately and keep the plus or minus sign.',
+      'Product rule':'For u·v, use u′v + uv′.',
+      'Quotient rule':'For u/v, use (u′v − uv′)/v².',
+      'Chain rule':'Differentiate the outside function, then multiply by the derivative of the inside.',
+      'Power and chain rules':'For a variable base and exponent, differentiate both parts and combine them.',
+      'Sign rule':'The derivative of −u is −u′.'
+    };
+    const usedRules=[...rules];
+    showSolution('derivativeResult',`${symbol}(x) = ${printExpr(d)}\n${symbol}(${fmt(x)}) = ${fmt(value)}\nRules used: ${usedRules.join(', ')||'derivative of a constant'}`,[
+      {title:'Select the requested derivative order',text:`Differentiate the entered function ${order} time${order===1?'':'s'}.`},
+      ...usedRules.map(rule=>({title:`Apply the ${rule.toLowerCase()}`,text:ruleNotes[rule]||'Apply the appropriate differentiation rule to the expression.'})),
+      {title:'Simplify and evaluate',text:'Use the simplified derivative and substitute the requested point.',math:`${symbol}(x) = ${printExpr(d)};  ${symbol}(${fmt(x)}) = ${fmt(value)}`}
+    ],{prompt:`Enter the derivative value at x = ${fmt(x)}`,value,x});
   } catch(e) { show('derivativeResult',e.message); }
 });
 
@@ -359,7 +512,11 @@ if ($('calculateImplicit')) $('calculateImplicit').addEventListener('click',()=>
     const residual=evaluate(node,x,y),fx=numericSlope(node,x,y,'x'),fy=numericSlope(node,x,y,'y');
     if(Math.abs(fy)<1e-10)throw new Error('F_y is approximately 0 here, so dy/dx is not defined by this formula.');
     const slope=-fx/fy,pointNote=Math.abs(residual)>1e-4*(1+Math.abs(fx)+Math.abs(fy))?' The entered point is not very close to F(x,y)=0.':'';
-    show('implicitResult',`F(${fmt(x)}, ${fmt(y)}) ≈ ${fmt(residual)}\nF_x ≈ ${fmt(fx)}; F_y ≈ ${fmt(fy)}\ndy/dx = −F_x/F_y ≈ ${fmt(slope)}.${pointNote}`);
+    showSolution('implicitResult',`F(${fmt(x)}, ${fmt(y)}) ≈ ${fmt(residual)}\nF_x ≈ ${fmt(fx)}; F_y ≈ ${fmt(fy)}\ndy/dx = −F_x/F_y ≈ ${fmt(slope)}.${pointNote}`,[
+      {title:'Check the entered point',text:'For implicit differentiation, the point should lie on or close to F(x,y) = 0.',math:`F(${fmt(x)}, ${fmt(y)}) ≈ ${fmt(residual)}`},
+      {title:'Estimate the partial derivatives',text:'Change x while holding y fixed to estimate Fₓ; then change y while holding x fixed to estimate Fᵧ.',math:`Fₓ ≈ ${fmt(fx)};  Fᵧ ≈ ${fmt(fy)}`},
+      {title:'Solve for dy/dx',text:'Differentiate F(x,y) = 0 with respect to x, then isolate dy/dx.',math:`dy/dx = −Fₓ/Fᵧ ≈ ${fmt(slope)}`}
+    ],{prompt:'Enter dy/dx at this point',value:slope,x,y});
   } catch(e) { show('implicitResult',e.message); }
 });
 
@@ -368,7 +525,10 @@ if ($('calculateParametric')) $('calculateParametric').addEventListener('click',
     const t=readNum('paramT'),xNode=parseExpression($('paramX').value.replace(/\bt\b/gi,'x')),yNode=parseExpression($('paramY').value.replace(/\bt\b/gi,'x'));
     const dx=numericSlope(xNode,t),dy=numericSlope(yNode,t);
     if(Math.abs(dx)<1e-10)throw new Error('dx/dt is approximately 0 here, so dy/dx is undefined or has a vertical tangent.');
-    show('parametricResult',`At t = ${fmt(t)}: dx/dt ≈ ${fmt(dx)}; dy/dt ≈ ${fmt(dy)}\ndy/dx = (dy/dt)/(dx/dt) ≈ ${fmt(dy/dx)}.`);
+    showSolution('parametricResult',`At t = ${fmt(t)}: dx/dt ≈ ${fmt(dx)}; dy/dt ≈ ${fmt(dy)}\ndy/dx = (dy/dt)/(dx/dt) ≈ ${fmt(dy/dx)}.`,[
+      {title:'Differentiate both coordinate functions',text:'Estimate the rates of change of x(t) and y(t) at the selected parameter value.',math:`dx/dt ≈ ${fmt(dx)};  dy/dt ≈ ${fmt(dy)}`},
+      {title:'Divide the rates',text:'The slope of the parametric curve is (dy/dt)/(dx/dt), provided dx/dt is not zero.',math:`dy/dx ≈ ${fmt(dy)}/${fmt(dx)} = ${fmt(dy/dx)}`}
+    ],{prompt:`Enter dy/dx at t = ${fmt(t)}`,value:dy/dx});
   } catch(e) { show('parametricResult',e.message); }
 });
 
@@ -377,7 +537,12 @@ if ($('calculateLogDiff')) $('calculateLogDiff').addEventListener('click',()=>{
     const node=parseExpression($('logDiffExpr').value),x=readNum('logDiffX'),y=evaluate(node,x);
     if(Math.abs(y)<1e-12)throw new Error('Logarithmic differentiation requires y ≠ 0 at this point.');
     const rules=new Set(),d=simplify(derivative(node,rules)),slope=evaluate(d,x),logDerivative=simplify({t:'b',op:'/',a:d,b:node});
-    show('logDiffResult',`y′/y = d/dx[ln|y|] = ${printExpr(logDerivative)}\nAt x = ${fmt(x)}: y = ${fmt(y)}; y′/y ≈ ${fmt(slope/y)}\ny′ = y·(y′/y) ≈ ${fmt(y*(slope/y))}\nRules used: ${[...rules].join(', ')||'constant rule'}`);
+    const derivativeValue=y*(slope/y),usedRules=[...rules];
+    showSolution('logDiffResult',`y′/y = d/dx[ln|y|] = ${printExpr(logDerivative)}\nAt x = ${fmt(x)}: y = ${fmt(y)}; y′/y ≈ ${fmt(slope/y)}\ny′ = y·(y′/y) ≈ ${fmt(derivativeValue)}\nRules used: ${usedRules.join(', ')||'constant rule'}`,[
+      {title:'Take the logarithm',text:'Start from ln|y| to turn a product or power pattern into a form that is easier to differentiate.'},
+      {title:'Differentiate both sides',text:'Use d/dx[ln|y|] = y′/y, then apply the usual derivative rules to the expression.',math:`y′/y = ${printExpr(logDerivative)}`},
+      {title:'Recover y′',text:'Multiply both sides by y and evaluate at the selected point.',math:`y′ = y·(y′/y) ≈ ${fmt(y)}·${fmt(slope/y)} = ${fmt(derivativeValue)}`}
+    ],{prompt:`Enter y′ at x = ${fmt(x)}`,value:derivativeValue,x});
   } catch(e) { show('logDiffResult',e.message); }
 });
 
@@ -395,7 +560,11 @@ if ($('calculateSeries')) $('calculateSeries').addEventListener('click',()=>{
       const term=k===0?magnitude:`${magnitude}·(x − ${fmt(center)})${k===1?'':`^${k}`}`;
       return `${k===0?(coefficient<0?'−':''):coefficient<0?' − ':' + '}${term}`;
     }).join('');
-    show('seriesResult',`T_${order}(x) ≈ ${polynomial}\nAt x = ${fmt(target)}: f(x) ≈ ${fmt(approximation)}${center===0?' (Maclaurin approximation)':' (Taylor approximation)'}`);
+    showSolution('seriesResult',`T_${order}(x) ≈ ${polynomial}\nAt x = ${fmt(target)}: f(x) ≈ ${fmt(approximation)}${center===0?' (Maclaurin approximation)':' (Taylor approximation)'}`,[
+      {title:'Use the Taylor formula',text:`Build a polynomial of order ${order} centered at a = ${fmt(center)}.`,math:`Tₙ(x) = Σ [f⁽ᵏ⁾(a)/k!](x − a)ᵏ`},
+      {title:'Calculate the coefficients',text:'Evaluate each derivative at the center and divide by its factorial.',math:coefficients.map((coefficient,k)=>`c${k} = ${fmt(coefficient)}`).join('   ·   ')},
+      {title:center===0?'This is a Maclaurin polynomial':'Evaluate the Taylor polynomial',text:'Substitute the target x into the polynomial. It approximates the function near the center.',math:`T_${order}(${fmt(target)}) ≈ ${fmt(approximation)}`}
+    ],{prompt:`Enter the polynomial estimate at x = ${fmt(target)}`,value:approximation});
   } catch(e) { show('seriesResult',e.message); }
 });
 
