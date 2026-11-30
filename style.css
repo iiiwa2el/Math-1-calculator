@@ -119,3 +119,12 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
   #implicit-tools .implicit-layout{grid-template-columns:1fr;gap:18px}
   #implicit-tools .parametric-section{border-left:0;border-top:1px solid #343b4c;padding:18px 0 0}
 }
+
+.math-keyboard-wrap{margin-top:6px}
+.math-keyboard-toggle{min-height:28px;padding:4px 9px;border:1px solid #343b4c;border-radius:5px;background:#101522;color:#c0b5ff;font:10px 'DM Sans',sans-serif;cursor:pointer}
+.math-keyboard-toggle:hover,.math-keyboard-toggle[aria-expanded="true"]{background:#292443;border-color:#6d5bc2}
+.math-keyboard-toggle:focus-visible,.math-key:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.math-keyboard{display:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px;padding:8px;background:#101522;border:1px solid #343b4c;border-radius:7px}
+.math-keyboard.is-open{display:grid}
+.math-key{min-width:0;height:30px;padding:0 3px;border:1px solid #343b4c;border-radius:5px;background:#171c29;color:#eef0f7;font:11px 'DM Mono',monospace;cursor:pointer;white-space:nowrap}
+.math-key:hover{border-color:#8c7be9;background:#292443;color:#d5ceff}
