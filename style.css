@@ -108,16 +108,13 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 #implicit-tools .implicit-section{min-width:0}
 #implicit-tools .parametric-section{border-left:1px solid #343b4c;padding-left:22px}
 #implicit-tools .tool-subhead{margin-top:0}
-#implicit-tools .parametric-actions{align-items:end}
-#implicit-tools .parametric-actions .calc-btn{margin-top:0}
+#parametric-tools .parametric-actions{align-items:end}
+#parametric-tools .parametric-actions .calc-btn{margin-top:0}
 @media(max-width:800px){
   .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
   .tool-grid{grid-template-columns:1fr}
-  #implicit-tools{grid-column:1}
-  #implicit-tools .implicit-layout{grid-template-columns:1fr;gap:18px}
-  #implicit-tools .parametric-section{border-left:0;border-top:1px solid #343b4c;padding:18px 0 0}
 }
 
 .math-keyboard-wrap{margin-top:6px}
@@ -131,3 +128,47 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 
 /* Keep the banner sparkle light and below its heading. */
 .banner-star{position:static;display:block;margin-top:8px;font-size:20px;line-height:1;color:var(--purple);opacity:.42}
+
+/* One shared accordion for every reference, calculator, and graph. */
+.tool-grid{display:block;grid-template-columns:1fr;gap:0;overflow:hidden;border:1px solid #292f3e;border-radius:13px;background:#141a27}
+.accordion-group-label{padding:11px 20px;background:#111622;border-bottom:1px solid #292f3e;color:#aaa0ff;font:9px 'DM Mono',monospace;letter-spacing:.9px}
+.unified-accordion-item{display:block;margin:0;padding:0;border:0;border-bottom:1px solid #292f3e;border-radius:0;background:transparent;overflow:visible;scroll-margin-top:95px}
+.unified-accordion-item:last-child{border-bottom:0}
+.reference-card.unified-accordion-item{background:transparent;border:0;border-bottom:1px solid #292f3e;border-radius:0;overflow:visible}
+.reference-card.unified-accordion-item>summary{padding:14px 20px;color:#f0f1f7;transition:background .18s ease}
+.reference-card.unified-accordion-item>summary:hover,.reference-card.unified-accordion-item[open]>summary{background:#1a2030}
+.reference-card.unified-accordion-item>summary::after{content:'+';color:var(--purple);font:20px 'DM Mono',monospace;margin-right:10px}
+.reference-card.unified-accordion-item[open]>summary::after{content:'−'}
+.reference-card.unified-accordion-item .reference-content{border-top:1px solid #292f3e}
+.tool-card.tool-accordion-item{display:block;grid-column:auto;height:auto;min-height:0;margin:0;padding:0;border:0;border-bottom:1px solid #292f3e;border-radius:0;background:transparent}
+.tool-card.tool-accordion-item.featured{border-top:0;padding-top:0}
+.tool-card-trigger,.graph-accordion-item>summary{width:100%;min-height:66px;display:grid;grid-template-columns:minmax(0,1fr) 35px 24px;align-items:center;gap:16px;padding:13px 20px;border:0;background:transparent;color:#f0f1f7;text-align:left;font:inherit;cursor:pointer;transition:background .18s ease;list-style:none}
+.graph-accordion-item>summary::-webkit-details-marker{display:none}
+.tool-card-trigger:hover,.tool-card-trigger[aria-expanded=true],.graph-accordion-item>summary:hover,.graph-accordion-item[open]>summary{background:#1a2030}
+.tool-card-trigger:focus-visible,.graph-accordion-item>summary:focus-visible{outline:2px solid var(--purple);outline-offset:-3px}
+.tool-card-trigger-main{min-width:0;display:flex;align-items:center;gap:18px}
+.tool-card-trigger .tool-number,.graph-accordion-item .tool-number{flex:0 0 150px;color:#aab0c0;font-size:10px;white-space:nowrap}
+.tool-card-trigger-title{min-width:0;font-size:15px;font-weight:600;line-height:1.35}
+.tool-card-trigger .tool-icon,.graph-accordion-item .tool-icon{justify-self:end}
+.tool-card-indicator{width:24px;color:var(--purple);font:22px/1 'DM Sans',sans-serif;text-align:center}
+.tool-card-indicator::before{content:'+'}
+.tool-card-trigger[aria-expanded=true] .tool-card-indicator::before,.graph-accordion-item[open] .tool-card-indicator::before{content:'−'}
+.tool-card-content[hidden]{display:none!important}
+.tool-card-content:not([hidden]){max-width:900px;margin-left:168px;padding:0 24px 22px 0;display:flex;flex-direction:column;animation:tool-content-in .18s ease-out}
+.graph-accordion-content{max-width:1000px;margin-left:168px;padding:0 24px 24px 0;display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:28px;align-items:center;animation:tool-content-in .18s ease-out}
+.graph-accordion-content .graph-visual{min-width:0}
+.tool-grid-hint{margin:-8px 0 12px;color:#aab0c0;font-size:11px}
+@keyframes tool-content-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+/* Give every primary calculator action the same soft purple treatment. */
+.primary-btn,.calc-btn,.secondary-btn{background:#302a4b;color:#f4f1ff;border:1px solid #40385f}
+.primary-btn span,.calc-btn span,.secondary-btn span{color:#c8bdff}
+.primary-btn:hover,.calc-btn:hover,.secondary-btn:hover{background:#3a3358;border-color:#574b7e;color:#fff}
+@media(max-width:800px){.graph-accordion-content{grid-template-columns:1fr;gap:18px}}
+@media(max-width:650px){
+  .accordion-group-label{padding:10px 13px}
+  .tool-card-trigger,.graph-accordion-item>summary{grid-template-columns:minmax(0,1fr) 32px 22px;gap:10px;padding:12px 13px}
+  .tool-card-trigger-main{align-items:flex-start;flex-direction:column;gap:4px}
+  .tool-card-trigger .tool-number,.graph-accordion-item .tool-number{flex:auto;font-size:9px}
+  .tool-card-trigger-title{font-size:14px}
+  .tool-card-content:not([hidden]),.graph-accordion-content{max-width:none;margin-left:0;padding:0 14px 18px}
+}
