@@ -478,7 +478,38 @@ document.querySelectorAll('.formula-input').forEach(input=>{
   picker.add(new Option('Choose a suggested function',''));
   for(const [value,label] of formulaSuggestions)picker.add(new Option(label,value));
   input.parentNode.insertBefore(entry,input);entry.append(picker,input);
-  picker.addEventListener('change',()=>{if(picker.value){input.value=picker.value;input.focus();picker.selectedIndex=0;}});
+  let savedSelection={start:input.selectionStart??input.value.length,end:input.selectionEnd??input.value.length};
+  const rememberSelection=()=>{savedSelection={start:input.selectionStart??input.value.length,end:input.selectionEnd??input.value.length};};
+  ['select','keyup','click','mouseup','input','blur'].forEach(type=>input.addEventListener(type,rememberSelection));
+  picker.addEventListener('change',()=>{if(picker.value){input.value=picker.value;input.focus();input.setSelectionRange(input.value.length,input.value.length);rememberSelection();picker.selectedIndex=0;}});
+
+  const keyboardWrap=document.createElement('div');keyboardWrap.className='math-keyboard-wrap';
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='math-keyboard-toggle';toggle.textContent='⌨ Math keyboard';toggle.setAttribute('aria-expanded','false');
+  const keyboard=document.createElement('div');keyboard.className='math-keyboard';keyboard.setAttribute('role','group');keyboard.setAttribute('aria-label','Math symbols');
+  const keys=[
+    {label:'x',value:'x'},{label:'y',value:'y',only:['implicitExpr']},{label:'t',value:'t',only:['paramX','paramY']},
+    {label:'π',value:'pi'},{label:'e',value:'e'},{label:'^',value:'^'},{label:'x²',value:'^2'},{label:'x³',value:'^3'},
+    {label:'√',value:'sqrt()',caret:5},{label:'(',value:'('},{label:')',value:')'},
+    {label:'+',value:'+'},{label:'−',value:'-'},{label:'×',value:'*'},{label:'÷',value:'/'},
+    {label:'sin(',value:'sin()',caret:4},{label:'cos(',value:'cos()',caret:4},{label:'tan(',value:'tan()',caret:4},
+    {label:'ln(',value:'ln()',caret:3},{label:'log(',value:'log()',caret:4},{label:'exp(',value:'exp()',caret:4},
+    {label:'sin⁻¹(',value:'asin()',caret:5},{label:'cos⁻¹(',value:'acos()',caret:5},{label:'tan⁻¹(',value:'atan()',caret:5}
+  ];
+  for(const key of keys){
+    if(key.only&&!key.only.includes(input.id))continue;
+    const button=document.createElement('button');button.type='button';button.className='math-key';button.textContent=key.label;button.setAttribute('aria-label',key.label);button.title=key.label;
+    button.addEventListener('mousedown',event=>event.preventDefault());
+    button.addEventListener('click',()=>{
+      const start=Math.min(savedSelection.start,input.value.length),end=Math.min(savedSelection.end,input.value.length);
+      input.value=input.value.slice(0,start)+key.value+input.value.slice(end);
+      const cursor=start+(key.caret??key.value.length);
+      input.focus();input.setSelectionRange(cursor,cursor);rememberSelection();input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    keyboard.append(button);
+  }
+  toggle.setAttribute('aria-controls',`math-keyboard-${input.id}`);keyboard.id=`math-keyboard-${input.id}`;
+  toggle.addEventListener('click',()=>{const isOpen=keyboard.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(isOpen));});
+  keyboardWrap.append(toggle,keyboard);entry.parentNode.insertBefore(keyboardWrap,entry.nextSibling);
 });
 document.querySelectorAll('.formula-input').forEach(input=>input.addEventListener('keydown',event=>{
   if(event.key==='Enter'){
