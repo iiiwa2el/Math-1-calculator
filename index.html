@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=banner-star-1840815">
+  <link rel="stylesheet" href="style.css?v=unified-accordion">
 </head>
 <body>
 <header class="topbar">
@@ -162,8 +162,9 @@
 <section class="tools section" id="tools">
   <div class="section-head"><div><div class="eyebrow"><i></i> INTERACTIVE TOOLS</div><h2>Choose a lecture topic</h2></div><div class="angle-mark">↘</div></div>
   <div class="lecture-pills">
-    <a href="#functions-tools">01 Functions</a><a href="#limits-tools">02 Limits &amp; continuity</a><a href="#transcendental-tools">03 Trig &amp; hyperbolic</a><a href="#inverse-tools">04 Inverse functions</a><a href="#derivative-tools">05 Derivatives</a><a href="#implicit-tools">06 Implicit &amp; higher derivatives</a><a href="#log-diff-tools">07 Log differentiation &amp; Taylor</a><a href="#graphs">Function graphs</a>
+    <a href="#functions-tools">01 Functions</a><a href="#limits-tools">02 Limits &amp; continuity</a><a href="#transcendental-tools">03 Trig &amp; hyperbolic</a><a href="#inverse-tools">04 Inverse functions</a><a href="#derivative-tools">05 Derivatives</a><a href="#implicit-tools">06 Implicit &amp; parametric derivatives</a><a href="#log-diff-tools">07 Log differentiation &amp; Taylor</a><a href="#graphs">Function graphs</a>
   </div>
+  <p class="tool-grid-hint">Select a heading to open its reference, calculator, or graph. Only one section opens at a time.</p>
   <div class="tool-grid">
     <article class="tool-card" id="functions-tools">
       <div class="tool-top"><span class="tool-number">01 / LECTURE 01</span><span class="tool-icon">f ∘ g</span></div><h3>Function composition</h3><p>Enter two functions and evaluate f(g(x)) and g(f(x)) at your chosen value.</p>
@@ -225,20 +226,17 @@
       <button class="calc-btn" id="calculateSeries">Build Taylor polynomial <span>↗</span></button><div class="result" id="seriesResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">The polynomial is a local approximation; accuracy depends on the function, center, and order.</div>
     </article>
     <article class="tool-card" id="implicit-tools">
-      <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Implicit &amp; parametric derivatives</h3><p>Estimate slopes for a relation F(x,y)=0 or a parametric curve x(t), y(t).</p>
-      <div class="implicit-layout">
-        <section class="implicit-section" aria-label="Implicit differentiation">
-          <label for="implicitExpr">Implicit relation F(x,y) = 0</label><input class="formula-input" id="implicitExpr" value="x^2 + y^2 - 25" dir="ltr" autocomplete="off">
-          <div class="field-row"><div><label for="implicitX">Point x</label><input id="implicitX" type="number" value="3" step="any"></div><div><label for="implicitY">Point y</label><input id="implicitY" type="number" value="4" step="any"></div></div>
-          <button class="calc-btn secondary-btn" id="calculateImplicit">Find implicit dy/dx <span>↗</span></button><div class="result" id="implicitResult" aria-live="polite">Your result will appear here.</div>
-        </section>
-        <section class="implicit-section parametric-section" aria-label="Parametric differentiation">
-          <h4 class="tool-subhead">Parametric curve</h4><div class="field-row"><div><label for="paramX">x(t)</label><input class="formula-input" id="paramX" value="t^2" dir="ltr" autocomplete="off"></div><div><label for="paramY">y(t)</label><input class="formula-input" id="paramY" value="t^3" dir="ltr" autocomplete="off"></div></div>
-          <div class="field-row parametric-actions"><div><label for="paramT">Parameter t</label><input id="paramT" type="number" value="2" step="any"></div><button class="calc-btn" id="calculateParametric">Find parametric dy/dx <span>↗</span></button></div>
-          <div class="result" id="parametricResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Uses numerical slopes near the chosen point; for parametric inputs, write the parameter as t.</div>
-        </section>
-      </div>
-    </article>
+  <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Implicit differentiation</h3><p>Estimate dy/dx for an implicit relation F(x,y)=0 at a chosen point.</p>
+  <label for="implicitExpr">Implicit relation F(x,y) = 0</label><input class="formula-input" id="implicitExpr" value="x^2 + y^2 - 25" dir="ltr" autocomplete="off">
+  <div class="field-row"><div><label for="implicitX">Point x</label><input id="implicitX" type="number" value="3" step="any"></div><div><label for="implicitY">Point y</label><input id="implicitY" type="number" value="4" step="any"></div></div>
+  <button class="calc-btn secondary-btn" id="calculateImplicit">Find implicit dy/dx <span>↗</span></button><div class="result" id="implicitResult" aria-live="polite">Your result will appear here.</div>
+</article>
+<article class="tool-card" id="parametric-tools">
+  <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Parametric derivatives</h3><p>Find dy/dx for x(t) and y(t) at a chosen parameter value.</p>
+  <div class="field-row"><div><label for="paramX">x(t)</label><input class="formula-input" id="paramX" value="t^2" dir="ltr" autocomplete="off"></div><div><label for="paramY">y(t)</label><input class="formula-input" id="paramY" value="t^3" dir="ltr" autocomplete="off"></div></div>
+  <div class="field-row parametric-actions"><div><label for="paramT">Parameter t</label><input id="paramT" type="number" value="2" step="any"></div><button class="calc-btn" id="calculateParametric">Find parametric dy/dx <span>↗</span></button></div>
+  <div class="result" id="parametricResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Uses numerical slopes near the chosen point. Write the parameter as t.</div>
+</article>
   </div>
   <section class="graph-panel" id="graphs" aria-labelledby="graph-heading">
     <div class="graph-copy"><div class="eyebrow"><i></i> LECTURES 03–04</div><h3 id="graph-heading">Explore course function graphs</h3><p>Choose a function to see its graph and key properties. Inverse trigonometric graphs use the principal branches from Lecture 4.</p>
@@ -275,6 +273,6 @@
 <section class="bottom-banner"><div><span class="eyebrow"><i></i> ONE STEP AT A TIME</span><h2>Every rule starts<br>with a simple idea.</h2><span class="banner-star" aria-hidden="true">✳</span></div><div class="banner-right"><p>Use the tools for a quick review, then write out the solution steps to make the ideas stick.</p><a href="#tools">Back to the tools <span>↗</span></a></div></section>
 </main>
 <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">∑</span><span>Math<span class="brand-light">.one</span><small>MATHEMATICS I</small></span></a><span>An interactive Mathematics 1 course project</span><span>Made for focused learning <b>✳</b></span></footer>
-<script src="script.js?v=math-keyboard"></script>
+<script src="script.js?v=unified-accordion"></script>
 </body>
 </html>
