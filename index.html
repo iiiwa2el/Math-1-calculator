@@ -9,12 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=unified-accordion">
+  <link rel="stylesheet" href="style.css?v=lecture-rows">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><span class="brand-mark">∑</span><span>Math<span class="brand-light">.one</span><small>MATHEMATICS I</small></span></a>
-  <nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#graphs">Graphs</a><a href="#reference">Reference</a><a href="#lectures">Lectures</a></nav>
+  <nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#graphs">Graphs</a><a href="#reference">Reference</a></nav>
   <a class="top-cta" href="#tools">Start learning <span>↘</span></a>
 </header>
 <main>
@@ -37,7 +37,7 @@
   <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2 id="reference-heading">Rules from all seven lectures</h2><p class="reference-intro">Open a lecture to browse its definitions, identities, graph properties, and differentiation formulas.</p></div><span class="lecture-count">LECTURES 01–07</span></div>
   <div class="reference-grid">
     <details class="reference-card">
-      <summary><span>Functions, domain &amp; composition</span><b>01</b></summary>
+      <summary><span class="lecture-no">01</span><span class="reference-summary-copy"><span class="reference-summary-title">Functions</span><span class="reference-summary-description">Domain and range, composition, inverse functions, and symmetry.</span></span><span class="lecture-tag">FUNCTIONS</span></summary>
       <div class="reference-content">
         <h4>Function, domain and range</h4>
         <p class="math-line" dir="ltr">f: S → T assigns each x ∈ S exactly one output f(x); Domain(f) = S; Range(f) = {f(x) : x ∈ S}</p>
@@ -51,7 +51,7 @@
       </div>
     </details>
     <details class="reference-card">
-      <summary><span>Limits &amp; continuity</span><b>02</b></summary>
+      <summary><span class="lecture-no">02</span><span class="reference-summary-copy"><span class="reference-summary-title">Limits &amp; continuity</span><span class="reference-summary-description">Limit rules, one-sided limits, and types of discontinuity.</span></span><span class="lecture-tag">LIMITS</span></summary>
       <div class="reference-content">
         <h4>Limit laws</h4>
         <p class="math-line" dir="ltr">If lim f(x) = L and lim g(x) = M: lim(f ± g) = L ± M; lim(cf) = cL; lim(fg) = LM</p>
@@ -65,7 +65,7 @@
       </div>
     </details>
     <details class="reference-card">
-      <summary><span>Trigonometric, exponential &amp; hyperbolic</span><b>03</b></summary>
+      <summary><span class="lecture-no">03</span><span class="reference-summary-copy"><span class="reference-summary-title">Trigonometric, exponential &amp; hyperbolic functions</span><span class="reference-summary-description">Core functions, their properties, graphs, and key identities.</span></span><span class="lecture-tag">TRANSCENDENTAL</span></summary>
       <div class="reference-content">
         <h4>Trigonometric ratios and identities</h4>
         <p class="math-line" dir="ltr">sin θ = opposite/hypotenuse; cos θ = adjacent/hypotenuse; tan θ = sin θ/cos θ</p>
@@ -92,7 +92,7 @@
       </div>
     </details>
     <details class="reference-card">
-      <summary><span>Inverse functions &amp; logarithms</span><b>04</b></summary>
+      <summary><span class="lecture-no">04</span><span class="reference-summary-copy"><span class="reference-summary-title">Inverse functions &amp; logarithms</span><span class="reference-summary-description">Inverse trigonometric functions, natural logarithms, and inverse exponentials.</span></span><span class="lecture-tag">INVERSE</span></summary>
       <div class="reference-content">
         <h4>Principal inverse-trig branches</h4>
         <p class="math-line" dir="ltr">arcsin: D = [−1,1], R = [−π/2,π/2]; arccos: D = [−1,1], R = [0,π]</p>
@@ -110,7 +110,7 @@
       </div>
     </details>
     <details class="reference-card">
-      <summary><span>Derivative definition &amp; core rules</span><b>05</b></summary>
+      <summary><span class="lecture-no">05</span><span class="reference-summary-copy"><span class="reference-summary-title">Derivatives</span><span class="reference-summary-description">Derivative definition, tangent lines, differentiation rules, and the chain rule.</span></span><span class="lecture-tag">DERIVATIVES</span></summary>
       <div class="reference-content">
         <h4>Definition and tangent line</h4>
         <p class="math-line" dir="ltr">f′(x) = limₕ→₀ [f(x + h) − f(x)]/h, if the limit exists</p>
@@ -128,7 +128,7 @@
       </div>
     </details>
     <details class="reference-card">
-      <summary><span>Inverse, implicit &amp; parametric derivatives</span><b>06</b></summary>
+      <summary><span class="lecture-no">06</span><span class="reference-summary-copy"><span class="reference-summary-title">Advanced differentiation</span><span class="reference-summary-description">Inverse-function derivatives, implicit differentiation, parametric curves, and higher derivatives.</span></span><span class="lecture-tag">APPLICATIONS</span></summary>
       <div class="reference-content">
         <h4>Inverse-trig derivatives</h4>
         <p class="math-line" dir="ltr">(arcsin x)′ = 1/√(1−x²); (arccos x)′ = −1/√(1−x²); (arctan x)′ = 1/(1+x²)</p>
@@ -144,7 +144,7 @@
       </div>
     </details>
     <details class="reference-card">
-      <summary><span>Logarithmic differentiation &amp; Taylor series</span><b>07</b></summary>
+      <summary><span class="lecture-no">07</span><span class="reference-summary-copy"><span class="reference-summary-title">Logarithmic differentiation &amp; Taylor series</span><span class="reference-summary-description">Logarithmic differentiation and Taylor and Maclaurin expansions.</span></span><span class="lecture-tag">SERIES</span></summary>
       <div class="reference-content">
         <h4>Logarithmic differentiation</h4>
         <p>Take ln of both sides, simplify with logarithm laws, differentiate implicitly, then solve for y′.</p>
@@ -255,19 +255,6 @@
     </div>
   </section>
   <p class="scope-note"><span>ⓘ</span> Enter expressions using x, + − * / ^, and parentheses. Supported functions include sin(x), cos(x), ln(x), exp(x), sqrt(x), and hyperbolic functions. Limits, continuity, and range are numerical estimates, not symbolic proofs.</p>
-</section>
-
-<section class="lectures section" id="lectures">
-  <div class="section-head"><div><div class="eyebrow"><i></i> COURSE MAP</div><h2>From functions to series</h2></div><span class="lecture-count">7 lectures</span></div>
-  <div class="lecture-list">
-    <article><span class="lecture-no">01</span><div><h3>Functions</h3><p>Domain and range, composition, inverse functions, and symmetry.</p></div><span class="lecture-tag">FUNCTIONS</span></article>
-    <article><span class="lecture-no">02</span><div><h3>Limits &amp; continuity</h3><p>Limit rules, one-sided limits, and types of discontinuity.</p></div><span class="lecture-tag">LIMITS</span></article>
-    <article><span class="lecture-no">03</span><div><h3>Trigonometric, exponential &amp; hyperbolic functions</h3><p>Core functions, their properties, graphs, and key identities.</p></div><span class="lecture-tag">TRANSCENDENTAL</span></article>
-    <article><span class="lecture-no">04</span><div><h3>Inverse functions &amp; logarithms</h3><p>Inverse trigonometric functions, natural logarithms, and inverse exponentials.</p></div><span class="lecture-tag">INVERSE</span></article>
-    <article><span class="lecture-no">05</span><div><h3>Derivatives</h3><p>Derivative definition, tangent lines, differentiation rules, and the chain rule.</p></div><span class="lecture-tag">DERIVATIVES</span></article>
-    <article><span class="lecture-no">06</span><div><h3>Advanced differentiation</h3><p>Inverse-function derivatives, implicit differentiation, parametric curves, and higher derivatives.</p></div><span class="lecture-tag">APPLICATIONS</span></article>
-    <article><span class="lecture-no">07</span><div><h3>Logarithmic differentiation &amp; Taylor series</h3><p>Logarithmic differentiation and Taylor and Maclaurin expansions.</p></div><span class="lecture-tag">SERIES</span></article>
-  </div>
 </section>
 
 <section class="bottom-banner"><div><span class="eyebrow"><i></i> ONE STEP AT A TIME</span><h2>Every rule starts<br>with a simple idea.</h2><span class="banner-star" aria-hidden="true">✳</span></div><div class="banner-right"><p>Use the tools for a quick review, then write out the solution steps to make the ideas stick.</p><a href="#tools">Back to the tools <span>↗</span></a></div></section>
