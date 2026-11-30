@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=lecture-rows">
+  <link rel="stylesheet" href="style.css?v=solution-steps">
 </head>
 <body>
 <header class="topbar">
@@ -22,9 +22,9 @@
   <div class="hero-copy">
     <div class="eyebrow"><i></i> INTERACTIVE STUDY SPACE</div>
     <h1 class="english-heading">mistakes make<br><span>better engineers</span></h1>
-    <p>Quick tools for core topics, plus a reference covering all seven Math 1 lectures.</p>
+    <p>Enter your own math expressions, follow the worked steps, and check your answer. The lecture reference is here when you need it.</p>
     <a class="primary-btn" href="#tools">Explore the toolkit <span>→</span></a>
-    <div class="hero-note"><span class="note-icon">✳</span> Pick a topic and start with a simple example</div>
+    <div class="hero-note"><span class="note-icon">✳</span> Solve it, understand the method, then check your work</div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -160,11 +160,11 @@
   </div>
 </section>
 <section class="tools section" id="tools">
-  <div class="section-head"><div><div class="eyebrow"><i></i> INTERACTIVE TOOLS</div><h2>Choose a lecture topic</h2></div><div class="angle-mark">↘</div></div>
+  <div class="section-head"><div><div class="eyebrow"><i></i> INTERACTIVE TOOLS</div><h2>Choose a math tool</h2></div><div class="angle-mark">↘</div></div>
   <div class="lecture-pills">
     <a href="#functions-tools">01 Functions</a><a href="#limits-tools">02 Limits &amp; continuity</a><a href="#transcendental-tools">03 Trig &amp; hyperbolic</a><a href="#inverse-tools">04 Inverse functions</a><a href="#derivative-tools">05 Derivatives</a><a href="#implicit-tools">06 Implicit &amp; parametric derivatives</a><a href="#log-diff-tools">07 Log differentiation &amp; Taylor</a><a href="#graphs">Function graphs</a>
   </div>
-  <p class="tool-grid-hint">Select a heading to open its reference, calculator, or graph. Only one section opens at a time.</p>
+  <p class="tool-grid-hint">Use any supported expression, open the worked steps, then check your answer. The lecture list is a reference—not a limit on what you can enter.</p>
   <div class="tool-grid">
     <article class="tool-card" id="functions-tools">
       <div class="tool-top"><span class="tool-number">01 / LECTURE 01</span><span class="tool-icon">f ∘ g</span></div><h3>Function composition</h3><p>Enter two functions and evaluate f(g(x)) and g(f(x)) at your chosen value.</p>
@@ -174,7 +174,7 @@
       <button class="calc-btn secondary-btn" id="composeFunctions">Evaluate composition <span>↗</span></button><div class="result" id="composeResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Use * for multiplication, ^ for powers, and write functions like sin(x).</div>
     </article>
     <article class="tool-card" id="limits-tools">
-      <div class="tool-top"><span class="tool-number">02 / LECTURE 02</span><span class="tool-icon limit-icon">lim</span></div><h3>Estimate a limit</h3><p>Enter f(x), the point, and the direction. The tool estimates the limit numerically.</p>
+      <div class="tool-top"><span class="tool-number">02 / LECTURE 02</span><span class="tool-icon limit-icon">lim</span></div><h3>Estimate a limit</h3><p>Enter any supported f(x), the approach value, and direction. Compare nearby values and review the method.</p>
       <label for="limitExpr">f(x)</label><input class="formula-input" id="limitExpr" value="(x^2 - 1)/(x - 1)" dir="ltr" autocomplete="off">
       <div class="field-row"><div><label for="limitAt">x approaches</label><input id="limitAt" type="number" value="1" step="any"></div><div><label for="limitSide">Direction</label><select id="limitSide"><option value="both">Both sides</option><option value="left">From the left</option><option value="right">From the right</option><option value="posInf">As x → +∞</option><option value="negInf">As x → −∞</option></select></div></div>
       <button class="calc-btn" id="findLimit">Estimate limit <span>↗</span></button><div class="result" id="limitResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Numerical estimates can help you explore whether a limit exists.</div>
@@ -254,12 +254,12 @@
       <svg id="trigGraph" viewBox="0 0 760 420" role="img" aria-label="Graph of y equals sine x"></svg>
     </div>
   </section>
-  <p class="scope-note"><span>ⓘ</span> Enter expressions using x, + − * / ^, and parentheses. Supported functions include sin(x), cos(x), ln(x), exp(x), sqrt(x), and hyperbolic functions. Limits, continuity, and range are numerical estimates, not symbolic proofs.</p>
+  <p class="scope-note"><span>ⓘ</span> Enter expressions using x, + − * / ^, and parentheses. Supported functions include trigonometric, inverse, logarithmic, exponential, and hyperbolic functions. Worked steps explain the method; answer checking compares the final value. Limits, continuity, and range are numerical estimates, not symbolic proofs.</p>
 </section>
 
-<section class="bottom-banner"><div><span class="eyebrow"><i></i> ONE STEP AT A TIME</span><h2>Every rule starts<br>with a simple idea.</h2><span class="banner-star" aria-hidden="true">✳</span></div><div class="banner-right"><p>Use the tools for a quick review, then write out the solution steps to make the ideas stick.</p><a href="#tools">Back to the tools <span>↗</span></a></div></section>
+<section class="bottom-banner"><div><span class="eyebrow"><i></i> ONE STEP AT A TIME</span><h2>Every rule starts<br>with a simple idea.</h2><span class="banner-star" aria-hidden="true">✳</span></div><div class="banner-right"><p>Try a problem first, check your answer, then open the worked steps to understand the method.</p><a href="#tools">Back to the tools <span>↗</span></a></div></section>
 </main>
 <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">∑</span><span>Math<span class="brand-light">.one</span><small>MATHEMATICS I</small></span></a><span>An interactive Mathematics 1 course project</span><span>Made for focused learning <b>✳</b></span></footer>
-<script src="script.js?v=unified-accordion"></script>
+<script src="script.js?v=solution-steps"></script>
 </body>
 </html>
