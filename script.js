@@ -517,3 +517,156 @@ document.querySelectorAll('.formula-input').forEach(input=>input.addEventListene
     if(button)button.click();
   }
 }));
+
+// Combine the lecture reference, calculators, and function graph in one expandable panel.
+function setupUnifiedAccordion() {
+  const referenceSection = document.querySelector('.reference.section');
+  const referenceGrid = referenceSection?.querySelector('.reference-grid');
+  const toolkit = document.querySelector('.tool-grid');
+  if (!toolkit) return;
+
+  const referenceCards = referenceGrid ? [...referenceGrid.querySelectorAll(':scope > .reference-card')] : [];
+  const firstTool = toolkit.querySelector(':scope > .tool-card');
+  if (referenceCards.length) {
+    const referenceLabel = document.createElement('div');
+    referenceLabel.className = 'accordion-group-label';
+    referenceLabel.textContent = 'REFERENCE · LECTURES 01–07';
+    toolkit.insertBefore(referenceLabel, firstTool);
+    referenceCards.forEach((card, index) => {
+      card.id = index === 0 ? 'reference' : `reference-lecture-${String(index + 1).padStart(2,'0')}`;
+      card.classList.add('unified-accordion-item');
+      card.open = false;
+      toolkit.insertBefore(card, firstTool);
+    });
+    const toolsLabel = document.createElement('div');
+    toolsLabel.className = 'accordion-group-label';
+    toolsLabel.textContent = 'CALCULATORS · LECTURES 01–07';
+    toolkit.insertBefore(toolsLabel, firstTool);
+    referenceSection.remove();
+  }
+
+  const cards = [...toolkit.querySelectorAll(':scope > .tool-card')];
+  cards.forEach((card, index) => {
+    const top = card.querySelector(':scope > .tool-top');
+    const title = card.querySelector(':scope > h3');
+    if (!top || !title) return;
+
+    const number = top.querySelector('.tool-number');
+    const icon = top.querySelector('.tool-icon');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'tool-card-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const main = document.createElement('span');
+    main.className = 'tool-card-trigger-main';
+    if (number) main.append(number);
+    const heading = document.createElement('span');
+    heading.className = 'tool-card-trigger-title';
+    heading.setAttribute('role', 'heading');
+    heading.setAttribute('aria-level', '3');
+    heading.textContent = title.textContent.trim();
+    main.append(heading);
+
+    const indicator = document.createElement('span');
+    indicator.className = 'tool-card-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    if (icon) trigger.append(main, icon, indicator);
+    else trigger.append(main, indicator);
+
+    const panel = document.createElement('div');
+    panel.className = 'tool-card-content';
+    panel.id = `tool-body-${card.id || index + 1}`;
+    panel.hidden = true;
+    trigger.setAttribute('aria-controls', panel.id);
+    [...card.children].forEach(child => {
+      if (child !== top && child !== title) panel.append(child);
+    });
+    card.replaceChildren(trigger, panel);
+    card.classList.add('tool-accordion-item', 'unified-accordion-item');
+  });
+
+  const graphPanel = document.querySelector('.graph-panel');
+  if (graphPanel) {
+    const graphItem = document.createElement('details');
+    graphItem.id = 'graphs';
+    graphItem.className = 'unified-accordion-item graph-accordion-item';
+    const summary = document.createElement('summary');
+    summary.className = 'graph-accordion-summary';
+    const main = document.createElement('span');
+    main.className = 'tool-card-trigger-main';
+    const number = document.createElement('span');
+    number.className = 'tool-number';
+    number.textContent = '03–04 / LECTURES 03–04';
+    const heading = document.createElement('span');
+    heading.className = 'tool-card-trigger-title';
+    heading.setAttribute('role', 'heading');
+    heading.setAttribute('aria-level', '3');
+    heading.textContent = 'Function graphs';
+    main.append(number, heading);
+    const icon = document.createElement('span');
+    icon.className = 'tool-icon';
+    icon.textContent = 'y=f(x)';
+    const indicator = document.createElement('span');
+    indicator.className = 'tool-card-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    summary.append(main, icon, indicator);
+
+    const graphLabel = document.createElement('div');
+    graphLabel.className = 'accordion-group-label';
+    graphLabel.textContent = 'GRAPHS · TRIGONOMETRIC, INVERSE & OTHER COURSE FUNCTIONS';
+    const graphContent = document.createElement('div');
+    graphContent.className = 'graph-accordion-content';
+    [...graphPanel.children].forEach(child => graphContent.append(child));
+    graphItem.append(summary, graphContent);
+    graphPanel.remove();
+    toolkit.append(graphLabel, graphItem);
+  }
+
+  const items = [...toolkit.querySelectorAll('.unified-accordion-item')];
+  const closeItem = item => {
+    if (item.tagName === 'DETAILS') {
+      item.open = false;
+      return;
+    }
+    const trigger = item.querySelector(':scope > .tool-card-trigger');
+    const panel = item.querySelector(':scope > .tool-card-content');
+    if (trigger && panel) {
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      item.classList.remove('is-open');
+    }
+  };
+  const closeOthers = current => items.forEach(item => { if (item !== current) closeItem(item); });
+
+  items.forEach(item => {
+    if (item.tagName === 'DETAILS') {
+      item.addEventListener('toggle', () => { if (item.open) closeOthers(item); });
+      return;
+    }
+    const trigger = item.querySelector(':scope > .tool-card-trigger');
+    const panel = item.querySelector(':scope > .tool-card-content');
+    if (!trigger || !panel) return;
+    trigger.addEventListener('click', () => {
+      const opening = trigger.getAttribute('aria-expanded') !== 'true';
+      if (opening) closeOthers(item);
+      trigger.setAttribute('aria-expanded', String(opening));
+      panel.hidden = !opening;
+      item.classList.toggle('is-open', opening);
+    });
+  });
+
+  const openCardFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = items.find(entry => entry.id === id);
+    if (!item) return;
+    if (item.tagName === 'DETAILS') item.open = true;
+    else {
+      const trigger = item.querySelector(':scope > .tool-card-trigger');
+      if (trigger && trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
+    }
+  };
+  window.addEventListener('hashchange', openCardFromHash);
+  requestAnimationFrame(openCardFromHash);
+}
+setupUnifiedAccordion();
