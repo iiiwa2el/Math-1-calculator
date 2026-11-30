@@ -128,3 +128,6 @@ body{color:#f0f1f7;font-family:'DM Sans',sans-serif}
 .math-keyboard.is-open{display:grid}
 .math-key{min-width:0;height:30px;padding:0 3px;border:1px solid #343b4c;border-radius:5px;background:#171c29;color:#eef0f7;font:11px 'DM Mono',monospace;cursor:pointer;white-space:nowrap}
 .math-key:hover{border-color:#8c7be9;background:#292443;color:#d5ceff}
+
+/* Keep the banner sparkle light and below its heading. */
+.banner-star{position:static;display:block;margin-top:8px;font-size:20px;line-height:1;color:var(--purple);opacity:.42}
