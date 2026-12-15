@@ -34,7 +34,7 @@
   </div>
 </section>
 <section class="reference section" id="reference" aria-labelledby="reference-heading">
-  <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2 id="reference-heading">Rules from Math 1 lectures</h2><p class="reference-intro">Open a lecture to browse its definitions, identities, graph properties, and differentiation formulas.</p></div><span class="lecture-count">LECTURES 01–07 &amp; 09–11</span></div>
+  <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2 id="reference-heading">Rules from Math 1 lectures</h2><p class="reference-intro">Open a lecture to browse its definitions, identities, graph properties, and differentiation and integration formulas.</p></div><span class="lecture-count">LECTURES 01–07 &amp; 09–11</span></div>
   <div class="reference-grid">
     <details class="reference-card">
       <summary><span class="lecture-no">01</span><span class="reference-summary-copy"><span class="reference-summary-title">Functions</span><span class="reference-summary-description">Domain and range, composition, inverse functions, and symmetry.</span></span><span class="lecture-tag">FUNCTIONS</span></summary>
@@ -158,52 +158,88 @@
       </div>
     </details>
     <details class="reference-card" id="reference-09">
-      <summary><span class="lecture-no">09</span><span class="reference-summary-copy"><span class="reference-summary-title">Indefinite integrals</span><span class="reference-summary-description">Antiderivatives, standard integration rules, and common function forms.</span></span><span class="lecture-tag">INTEGRATION</span></summary>
+      <summary><span class="lecture-no">09</span><span class="reference-summary-copy"><span class="reference-summary-title">Indefinite integrals</span><span class="reference-summary-description">Antiderivatives, integral properties, standard tables, and inverse-function forms.</span></span><span class="lecture-tag">INTEGRATION</span></summary>
       <div class="reference-content">
         <h4>Antiderivatives and linearity</h4>
-        <p class="math-line" dir="ltr">∫ f(x) dx = F(x) + C when F′(x) = f(x)</p>
-        <p class="math-line" dir="ltr">∫[a f(x) ± b g(x)]dx = a∫f(x)dx ± b∫g(x)dx; ∫k dx = kx + C</p>
+        <p class="math-line" dir="ltr">F′(x)=f(x) ⇔ ∫f(x)dx=F(x)+C; C is an arbitrary constant</p>
+        <p class="math-line" dir="ltr">∫[a f(x) ± b g(x)]dx = a∫f(x)dx ± b∫g(x)dx; ∫k dx = kx+C</p>
         <h4>Power, logarithmic, and exponential rules</h4>
-        <p class="math-line" dir="ltr">∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1; ∫dx/x = ln|x| + C</p>
-        <p class="math-line" dir="ltr">∫eˣ dx = eˣ + C; ∫aˣ dx = aˣ/ln(a) + C, a &gt; 0, a ≠ 1</p>
-        <h4>Trigonometric and hyperbolic forms</h4>
-        <p class="math-line" dir="ltr">∫sin x dx = −cos x; ∫cos x dx = sin x; ∫sec²x dx = tan x; ∫csc²x dx = −cot x</p>
-        <p class="math-line" dir="ltr">∫sec x tan x dx = sec x; ∫csc x cot x dx = −csc x</p>
-        <p class="math-line" dir="ltr">∫sinh x dx = cosh x; ∫cosh x dx = sinh x; ∫sech²x dx = tanh x; ∫csch²x dx = −coth x</p>
-        <h4>Linear inner function and inverse-function forms</h4>
-        <p class="math-line" dir="ltr">If F′ = f: ∫f(ax+b)dx = F(ax+b)/a + C, a ≠ 0</p>
-        <p class="math-line" dir="ltr">∫dx/(a²+x²) = (1/a)tan⁻¹(x/a) + C; ∫dx/√(a²−x²) = sin⁻¹(x/a) + C, a &gt; 0</p>
-        <p class="math-line" dir="ltr">∫dx/√(x²+a²) = sinh⁻¹(x/a) + C; ∫dx/√(x²−a²) = cosh⁻¹(x/a) + C, a &gt; 0</p>
+        <p class="math-line" dir="ltr">∫xⁿdx = xⁿ⁺¹/(n+1)+C, n≠−1; ∫dx/x = ln|x|+C</p>
+        <p class="math-line" dir="ltr">∫eˣdx = eˣ+C; ∫aˣdx = aˣ/ln(a)+C, a&gt;0, a≠1</p>
+        <h4>Trigonometric antiderivatives</h4>
+        <p class="math-line" dir="ltr">∫sin x dx = −cos x+C; ∫cos x dx = sin x+C</p>
+        <p class="math-line" dir="ltr">∫sec²x dx = tan x+C; ∫csc²x dx = −cot x+C</p>
+        <p class="math-line" dir="ltr">∫sec x tan x dx = sec x+C; ∫csc x cot x dx = −csc x+C</p>
+        <h4>Hyperbolic antiderivatives</h4>
+        <p class="math-line" dir="ltr">∫sinh x dx = cosh x+C; ∫cosh x dx = sinh x+C</p>
+        <p class="math-line" dir="ltr">∫sech²x dx = tanh x+C; ∫csch²x dx = −coth x+C</p>
+        <p class="math-line" dir="ltr">∫sech x tanh x dx = −sech x+C; ∫csch x coth x dx = −csch x+C</p>
+        <h4>Linear inner function</h4>
+        <p class="math-line" dir="ltr">If F′=f: ∫f(ax+b)dx = F(ax+b)/a+C, a≠0</p>
+        <h4>Inverse trigonometric and hyperbolic forms (a&gt;0)</h4>
+        <p class="math-line" dir="ltr">∫dx/(a²+x²) = (1/a)tan⁻¹(x/a)+C; ∫dx/√(a²−x²) = sin⁻¹(x/a)+C</p>
+        <p class="math-line" dir="ltr">∫dx/√(a²+x²) = sinh⁻¹(x/a)+C; ∫dx/√(x²−a²) = cosh⁻¹(x/a)+C, x&gt;a</p>
+        <p class="math-line" dir="ltr">∫dx/(a²−x²) = (1/a)tanh⁻¹(x/a)+C, |x|&lt;a</p>
+        <p class="math-line" dir="ltr">∫dx/(x²−a²) = −(1/a)coth⁻¹(x/a)+C, |x|&gt;a</p>
+        <p class="math-line" dir="ltr">Equivalent logarithms: ∫dx/(a²−x²)=(1/2a)ln|(a+x)/(a−x)|+C; ∫dx/(x²−a²)=(1/2a)ln|(x−a)/(x+a)|+C</p>
+        <p class="math-line" dir="ltr">∫dx/[x√(x²−a²)] = (1/a)sec⁻¹(x/a)+C, x&gt;a</p>
+        <p class="math-line" dir="ltr">∫dx/[x√(a²−x²)] = −(1/a)sech⁻¹(x/a)+C, 0&lt;x&lt;a</p>
+        <p class="math-line" dir="ltr">∫dx/[x√(a²+x²)] = −(1/a)csch⁻¹(x/a)+C, x&gt;0</p>
+        <h4>Example</h4>
+        <p class="math-line" dir="ltr">Expand, then integrate term by term: ∫(x²+3)²dx = x⁵/5+2x³+9x+C</p>
       </div>
     </details>
     <details class="reference-card" id="reference-10">
-      <summary><span class="lecture-no">10</span><span class="reference-summary-copy"><span class="reference-summary-title">Trigonometric integrals and substitution</span><span class="reference-summary-description">Power-reduction, product-to-sum identities, and choosing a useful substitution.</span></span><span class="lecture-tag">TRIG INTEGRALS</span></summary>
+      <summary><span class="lecture-no">10</span><span class="reference-summary-copy"><span class="reference-summary-title">Trigonometric integrals and substitution</span><span class="reference-summary-description">Power-reduction and product identities, key integral patterns, substitution steps, and examples.</span></span><span class="lecture-tag">TRIG INTEGRALS</span></summary>
       <div class="reference-content">
-        <h4>Useful trigonometric identities</h4>
-        <p class="math-line" dir="ltr">sin²x = [1−cos(2x)]/2; cos²x = [1+cos(2x)]/2; tan²x = sec²x−1; cot²x = csc²x−1</p>
-        <p class="math-line" dir="ltr">sin a cos b = [sin(a−b)+sin(a+b)]/2</p>
-        <p class="math-line" dir="ltr">sin a sin b = [cos(a−b)−cos(a+b)]/2; cos a cos b = [cos(a−b)+cos(a+b)]/2</p>
-        <h4>Power-reduction integrals</h4>
-        <p class="math-line" dir="ltr">∫sin²(ax)dx = x/2 − sin(2ax)/(4a) + C; ∫cos²(ax)dx = x/2 + sin(2ax)/(4a) + C, a ≠ 0</p>
-        <h4>Substitution pattern</h4>
-        <p>Choose u = g(x) when g′(x) is also present, so du = g′(x)dx and the integral becomes simpler in u.</p>
-        <p class="math-line" dir="ltr">∫[f(x)]ⁿ f′(x)dx = [f(x)]ⁿ⁺¹/(n+1) + C, n ≠ −1</p>
-        <p class="math-line" dir="ltr">∫f′(x)/f(x) dx = ln|f(x)| + C</p>
+        <h4>Trigonometric identities for integration</h4>
+        <p class="math-line" dir="ltr">sin²x=[1−cos(2x)]/2; cos²x=[1+cos(2x)]/2</p>
+        <p class="math-line" dir="ltr">tan²x=sec²x−1; cot²x=csc²x−1</p>
+        <p class="math-line" dir="ltr">sin a cos b=[sin(a−b)+sin(a+b)]/2</p>
+        <p class="math-line" dir="ltr">sin a sin b=[cos(a−b)−cos(a+b)]/2; cos a cos b=[cos(a−b)+cos(a+b)]/2</p>
+        <h4>Useful trigonometric antiderivatives</h4>
+        <p class="math-line" dir="ltr">∫tan x dx=−ln|cos x|+C; ∫cot x dx=ln|sin x|+C</p>
+        <p class="math-line" dir="ltr">∫sec x dx=ln|sec x+tan x|+C; ∫csc x dx=ln|csc x−cot x|+C</p>
+        <h4>Recognition rules</h4>
+        <p class="math-line" dir="ltr">∫[f(x)]ⁿf′(x)dx=[f(x)]ⁿ⁺¹/(n+1)+C, n≠−1</p>
+        <p class="math-line" dir="ltr">∫f′(x)/f(x)dx=ln|f(x)|+C</p>
+        <h4>Substitution method</h4>
+        <p>Choose u=g(x) when its derivative also appears. Find du=g′(x)dx, rewrite the whole integral in u, integrate, then substitute g(x) back.</p>
+        <p class="math-line" dir="ltr">∫F(g(x))g′(x)dx=G(g(x))+C, where G′=F</p>
+        <h4>Worked examples</h4>
+        <p class="math-line" dir="ltr">∫sin²(ax)dx=x/2−sin(2ax)/(4a)+C; ∫cos²(ax)dx=x/2+sin(2ax)/(4a)+C</p>
+        <p class="math-line" dir="ltr">∫sin(2x)cos(5x)dx=−cos(7x)/14+cos(3x)/6+C</p>
+        <p class="math-line" dir="ltr">∫(1+2sin(5x))dx=x−(2/5)cos(5x)+C</p>
+        <p class="math-line" dir="ltr">∫[tan(2x)+3sec(2x)]²dx=3sec(2x)+5tan(2x)−x+C</p>
+        <p class="math-line" dir="ltr">∫x⁴sin(x⁵)dx=−cos(x⁵)/5+C, u=x⁵</p>
+        <p class="math-line" dir="ltr">∫sin⁻¹x/√(1−x²)dx=(sin⁻¹x)²/2+C</p>
+        <p class="math-line" dir="ltr">∫dy/[y(1+(ln y)²)]=tan⁻¹(ln y)+C</p>
+        <p class="math-line" dir="ltr">∫sec²x·e^(2tan x)dx=e^(2tan x)/2+C</p>
+        <p class="math-line" dir="ltr">∫dx/(eˣ+e⁻ˣ)=tan⁻¹(eˣ)+C</p>
       </div>
     </details>
     <details class="reference-card" id="reference-11">
-      <summary><span class="lecture-no">11</span><span class="reference-summary-copy"><span class="reference-summary-title">Integration by parts and partial fractions</span><span class="reference-summary-description">Simplify products with integration by parts and rational functions with partial fractions.</span></span><span class="lecture-tag">TECHNIQUES</span></summary>
+      <summary><span class="lecture-no">11</span><span class="reference-summary-copy"><span class="reference-summary-title">Integration by parts and partial fractions</span><span class="reference-summary-description">Product integrals, rational decomposition patterns, and worked examples.</span></span><span class="lecture-tag">TECHNIQUES</span></summary>
       <div class="reference-content">
         <h4>Integration by parts</h4>
-        <p class="math-line" dir="ltr">∫u dv = uv − ∫v du</p>
-        <p>Choose u to become simpler when differentiated and dv to be straightforward to integrate. For repeated polynomial–exponential or polynomial–trigonometric products, apply the rule repeatedly or use a tabular layout.</p>
-        <h4>Partial fractions</h4>
-        <p>For a proper rational function, factor its denominator and split it into simpler fractions before integrating. For an improper rational function, divide first.</p>
-        <p class="math-line" dir="ltr">Distinct linear factors: A/(x−a) + B/(x−b); repeated factors: A₁/(x−a) + A₂/(x−a)² + ···</p>
-        <p class="math-line" dir="ltr">Irreducible quadratic factor Q(x): (Ax+B)/Q(x); ∫dx/(x−a) = ln|x−a| + C</p>
-        <h4>Example from the lecture</h4>
-        <p class="math-line" dir="ltr">(2x+3)/(x²−5x+6) = −7/(x−2) + 9/(x−3)</p>
-        <p class="math-line" dir="ltr">∫(2x+3)/(x²−5x+6)dx = −7ln|x−2| + 9ln|x−3| + C</p>
+        <p class="math-line" dir="ltr">∫u dv=uv−∫v du</p>
+        <p>The rule is the product rule rearranged. Choose u to become simpler when differentiated and dv to be straightforward to integrate. Find du and v, substitute in the formula, and repeat if needed.</p>
+        <h4>Examples</h4>
+        <p class="math-line" dir="ltr">∫x cos x dx=x sin x+cos x+C</p>
+        <p class="math-line" dir="ltr">∫x²e^(3x)dx=e^(3x)(x²/3−2x/9+2/27)+C</p>
+        <p class="math-line" dir="ltr">∫tan⁻¹x dx=x tan⁻¹x−(1/2)ln(1+x²)+C</p>
+        <p class="math-line" dir="ltr">∫x ln x dx=(x²/2)ln x−x²/4+C</p>
+        <h4>Partial fractions: choose the decomposition</h4>
+        <p>Make the rational function proper first (numerator degree smaller than denominator); use polynomial division if needed. Factor the denominator, match one term to every factor and repeated power, solve the constants, then integrate each term.</p>
+        <p class="math-line" dir="ltr">Distinct linear factors: A/(x−a)+B/(x−b)</p>
+        <p class="math-line" dir="ltr">Repeated linear factor (x−a)ᵐ: A₁/(x−a)+A₂/(x−a)²+···+Aₘ/(x−a)ᵐ</p>
+        <p class="math-line" dir="ltr">For irreducible Q(x)=ax²+bx+c: (A₁x+B₁)/Q(x)+(A₂x+B₂)/Q(x)²+···+(Aₘx+Bₘ)/Q(x)ᵐ</p>
+        <h4>Examples</h4>
+        <p class="math-line" dir="ltr">(2x+3)/(x²−5x+6)=−7/(x−2)+9/(x−3)</p>
+        <p class="math-line" dir="ltr">∫(2x+3)/(x²−5x+6)dx=−7ln|x−2|+9ln|x−3|+C</p>
+        <p class="math-line" dir="ltr">∫x/(x²−3x−4)dx=(4/5)ln|x−4|+(1/5)ln|x+1|+C</p>
+        <p class="math-line" dir="ltr">1/(x⁴−1)=1/[4(x−1)]−1/[4(x+1)]−1/[2(x²+1)]</p>
+        <p class="math-line" dir="ltr">∫dx/(x⁴−1)=(1/4)ln|x−1|−(1/4)ln|x+1|−(1/2)tan⁻¹x+C</p>
       </div>
     </details>
   </div>
