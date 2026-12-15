@@ -489,7 +489,8 @@ document.querySelectorAll('.formula-input').forEach(input=>{
   const keys=[
     {label:'x',value:'x'},{label:'y',value:'y',only:['implicitExpr']},{label:'t',value:'t',only:['paramX','paramY']},
     {label:'π',value:'pi'},{label:'e',value:'e'},{label:'^',value:'^'},{label:'x²',value:'^2'},{label:'x³',value:'^3'},
-    {label:'√',value:'sqrt()',caret:5},{label:'(',value:'('},{label:')',value:')'},
+    {label:'√',value:'sqrt()',caret:5},{label:'a/b',value:'()/()',caret:1},{label:'(',value:'('},{label:')',value:')'},
+    {label:'½',value:'1/2'},{label:'⅓',value:'1/3'},{label:'¼',value:'1/4'},{label:'⅔',value:'2/3'},{label:'¾',value:'3/4'},
     {label:'+',value:'+'},{label:'−',value:'-'},{label:'×',value:'*'},{label:'÷',value:'/'},
     {label:'sin(',value:'sin()',caret:4},{label:'cos(',value:'cos()',caret:4},{label:'tan(',value:'tan()',caret:4},
     {label:'ln(',value:'ln()',caret:3},{label:'log(',value:'log()',caret:4},{label:'exp(',value:'exp()',caret:4},
@@ -523,7 +524,8 @@ if(aiProblemField){
   const keys=[
     {label:'x',value:'x'},{label:'y',value:'y'},{label:'t',value:'t'},
     {label:'π',value:'π'},{label:'e',value:'e'},{label:'∞',value:'∞'},{label:'^',value:'^'},{label:'x²',value:'^2'},{label:'x³',value:'^3'},
-    {label:'√',value:'sqrt()',caret:5},{label:'(',value:'('},{label:')',value:')'},
+    {label:'√',value:'sqrt()',caret:5},{label:'a/b',value:'()/()',caret:1},{label:'(',value:'('},{label:')',value:')'},
+    {label:'½',value:'1/2'},{label:'⅓',value:'1/3'},{label:'¼',value:'1/4'},{label:'⅔',value:'2/3'},{label:'¾',value:'3/4'},
     {label:'+',value:'+'},{label:'−',value:'−'},{label:'×',value:'×'},{label:'÷',value:'÷'},
     {label:'±',value:'±'},{label:'≤',value:'≤'},{label:'≥',value:'≥'},{label:'≠',value:'≠'},
     {label:'sin(',value:'sin()',caret:4},{label:'cos(',value:'cos()',caret:4},{label:'tan(',value:'tan()',caret:4},
