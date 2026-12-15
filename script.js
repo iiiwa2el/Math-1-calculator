@@ -715,6 +715,29 @@ const aiWork = $('aiWork');
 const aiResult = $('aiResult');
 const askAi = $('askAi');
 if (aiMode && aiWorkWrap && aiProblem && aiWork && aiResult && askAi) {
+  const renderAiAnswer = answer => {
+    aiResult.replaceChildren();
+    const lines = String(answer).replaceAll('\r', '').replaceAll('**', '').replaceAll(String.fromCharCode(96).repeat(3), '').split('\n');
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const block = document.createElement('p');
+      block.className = 'ai-answer-line';
+      const colon = line.indexOf(':');
+      if (colon > 0 && colon < 28) {
+        const label = document.createElement('strong');
+        label.className = 'ai-answer-label';
+        label.textContent = line.slice(0, colon) + ':';
+        block.append(label, document.createTextNode(' ' + line.slice(colon + 1).trim()));
+        if (line.slice(0, colon).toLowerCase().includes('answer')) block.classList.add('ai-answer-final');
+      } else {
+        block.textContent = line;
+      }
+      aiResult.append(block);
+    }
+    aiResult.classList.add('has-answer');
+  };
+
   const updateAiMode = () => {
     const checking = aiMode.value === 'check';
     aiWorkWrap.hidden = !checking;
@@ -749,7 +772,8 @@ if (aiMode && aiWorkWrap && aiProblem && aiWork && aiResult && askAi) {
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload.error || 'The AI service could not complete this request.');
-      aiResult.textContent = payload.answer || 'The AI returned an empty response. Please try again.';
+      if (payload.answer) renderAiAnswer(payload.answer);
+      else aiResult.textContent = 'The AI returned an empty response. Your problem is still here; please try once more.';
     } catch (error) {
       aiResult.textContent = error.message || 'Could not reach the AI service. Please try again.';
     } finally {
