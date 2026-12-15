@@ -566,10 +566,10 @@ function setupUnifiedAccordion() {
   if (referenceCards.length) {
     const referenceLabel = document.createElement('div');
     referenceLabel.className = 'accordion-group-label';
-    referenceLabel.textContent = 'REFERENCE · LECTURES 01–07';
+    referenceLabel.textContent = 'REFERENCE · LECTURES 01–07, 09–11';
     toolkit.insertBefore(referenceLabel, firstTool);
     referenceCards.forEach((card, index) => {
-      card.id = index === 0 ? 'reference' : `reference-lecture-${String(index + 1).padStart(2,'0')}`;
+      card.id = index === 0 ? 'reference' : (card.id || `reference-lecture-${String(index + 1).padStart(2,'0')}`);
       card.classList.add('unified-accordion-item');
       card.open = false;
       toolkit.insertBefore(card, firstTool);
