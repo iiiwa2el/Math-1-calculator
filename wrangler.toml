@@ -1,0 +1,6 @@
+name = "math-1-calculator"
+compatibility_date = "2026-11-30"
+pages_build_output_dir = "."
+
+[ai]
+binding = "AI"
