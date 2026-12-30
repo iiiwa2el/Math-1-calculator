@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2fc">
+  <meta name="theme-color" content="#101522">
   <meta name="description" content="An interactive Mathematics I toolkit for functions, limits, continuity, trigonometry, inverse functions, and derivatives.">
   <title>Math 1 | Interactive Mathematics Toolkit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   </div>
 </section>
 <section class="reference section" id="reference" aria-labelledby="reference-heading">
-  <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2 id="reference-heading">Rules from Math 1 lectures</h2><p class="reference-intro">Open a lecture to browse its definitions, identities, graph properties, and differentiation formulas.</p></div><span class="lecture-count">LECTURES 01–07 &amp; 09–11</span></div>
+  <div class="section-head"><div><div class="eyebrow"><i></i> QUICK REFERENCE</div><h2 id="reference-heading">Rules from Math 1 lectures</h2><p class="reference-intro">Open a lecture to browse its definitions, identities, graph properties, and differentiation and integration formulas.</p></div><span class="lecture-count">LECTURES 01–07 &amp; 09–11</span></div>
   <div class="reference-grid">
     <details class="reference-card">
       <summary><span class="lecture-no">01</span><span class="reference-summary-copy"><span class="reference-summary-title">Functions</span><span class="reference-summary-description">Domain and range, composition, inverse functions, and symmetry.</span></span><span class="lecture-tag">FUNCTIONS</span></summary>
@@ -158,52 +158,88 @@
       </div>
     </details>
     <details class="reference-card" id="reference-09">
-      <summary><span class="lecture-no">09</span><span class="reference-summary-copy"><span class="reference-summary-title">Indefinite integrals</span><span class="reference-summary-description">Antiderivatives, standard integration rules, and common function forms.</span></span><span class="lecture-tag">INTEGRATION</span></summary>
+      <summary><span class="lecture-no">09</span><span class="reference-summary-copy"><span class="reference-summary-title">Indefinite integrals</span><span class="reference-summary-description">Antiderivatives, integral properties, standard tables, and inverse-function forms.</span></span><span class="lecture-tag">INTEGRATION</span></summary>
       <div class="reference-content">
         <h4>Antiderivatives and linearity</h4>
-        <p class="math-line" dir="ltr">∫ f(x) dx = F(x) + C when F′(x) = f(x)</p>
-        <p class="math-line" dir="ltr">∫[a f(x) ± b g(x)]dx = a∫f(x)dx ± b∫g(x)dx; ∫k dx = kx + C</p>
+        <p class="math-line" dir="ltr">F′(x)=f(x) ⇔ ∫f(x)dx=F(x)+C; C is an arbitrary constant</p>
+        <p class="math-line" dir="ltr">∫[a f(x) ± b g(x)]dx = a∫f(x)dx ± b∫g(x)dx; ∫k dx = kx+C</p>
         <h4>Power, logarithmic, and exponential rules</h4>
-        <p class="math-line" dir="ltr">∫xⁿ dx = xⁿ⁺¹/(n+1) + C, n ≠ −1; ∫dx/x = ln|x| + C</p>
-        <p class="math-line" dir="ltr">∫eˣ dx = eˣ + C; ∫aˣ dx = aˣ/ln(a) + C, a &gt; 0, a ≠ 1</p>
-        <h4>Trigonometric and hyperbolic forms</h4>
-        <p class="math-line" dir="ltr">∫sin x dx = −cos x; ∫cos x dx = sin x; ∫sec²x dx = tan x; ∫csc²x dx = −cot x</p>
-        <p class="math-line" dir="ltr">∫sec x tan x dx = sec x; ∫csc x cot x dx = −csc x</p>
-        <p class="math-line" dir="ltr">∫sinh x dx = cosh x; ∫cosh x dx = sinh x; ∫sech²x dx = tanh x; ∫csch²x dx = −coth x</p>
-        <h4>Linear inner function and inverse-function forms</h4>
-        <p class="math-line" dir="ltr">If F′ = f: ∫f(ax+b)dx = F(ax+b)/a + C, a ≠ 0</p>
-        <p class="math-line" dir="ltr">∫dx/(a²+x²) = (1/a)tan⁻¹(x/a) + C; ∫dx/√(a²−x²) = sin⁻¹(x/a) + C, |x| &lt; a, a &gt; 0</p>
-        <p class="math-line" dir="ltr">∫dx/√(x²+a²) = sinh⁻¹(x/a) + C; ∫dx/√(x²−a²) = cosh⁻¹(x/a) + C, x &gt; a &gt; 0</p>
+        <p class="math-line" dir="ltr">∫xⁿdx = xⁿ⁺¹/(n+1)+C, n≠−1; ∫dx/x = ln|x|+C</p>
+        <p class="math-line" dir="ltr">∫eˣdx = eˣ+C; ∫aˣdx = aˣ/ln(a)+C, a&gt;0, a≠1</p>
+        <h4>Trigonometric antiderivatives</h4>
+        <p class="math-line" dir="ltr">∫sin x dx = −cos x+C; ∫cos x dx = sin x+C</p>
+        <p class="math-line" dir="ltr">∫sec²x dx = tan x+C; ∫csc²x dx = −cot x+C</p>
+        <p class="math-line" dir="ltr">∫sec x tan x dx = sec x+C; ∫csc x cot x dx = −csc x+C</p>
+        <h4>Hyperbolic antiderivatives</h4>
+        <p class="math-line" dir="ltr">∫sinh x dx = cosh x+C; ∫cosh x dx = sinh x+C</p>
+        <p class="math-line" dir="ltr">∫sech²x dx = tanh x+C; ∫csch²x dx = −coth x+C</p>
+        <p class="math-line" dir="ltr">∫sech x tanh x dx = −sech x+C; ∫csch x coth x dx = −csch x+C</p>
+        <h4>Linear inner function</h4>
+        <p class="math-line" dir="ltr">If F′=f: ∫f(ax+b)dx = F(ax+b)/a+C, a≠0</p>
+        <h4>Inverse trigonometric and hyperbolic forms (a&gt;0)</h4>
+        <p class="math-line" dir="ltr">∫dx/(a²+x²) = (1/a)tan⁻¹(x/a)+C; ∫dx/√(a²−x²) = sin⁻¹(x/a)+C</p>
+        <p class="math-line" dir="ltr">∫dx/√(a²+x²) = sinh⁻¹(x/a)+C; ∫dx/√(x²−a²) = cosh⁻¹(x/a)+C, x&gt;a</p>
+        <p class="math-line" dir="ltr">∫dx/(a²−x²) = (1/a)tanh⁻¹(x/a)+C, |x|&lt;a</p>
+        <p class="math-line" dir="ltr">∫dx/(x²−a²) = −(1/a)coth⁻¹(x/a)+C, |x|&gt;a</p>
+        <p class="math-line" dir="ltr">Equivalent logarithms: ∫dx/(a²−x²)=(1/2a)ln|(a+x)/(a−x)|+C; ∫dx/(x²−a²)=(1/2a)ln|(x−a)/(x+a)|+C</p>
+        <p class="math-line" dir="ltr">∫dx/[x√(x²−a²)] = (1/a)sec⁻¹(x/a)+C, x&gt;a</p>
+        <p class="math-line" dir="ltr">∫dx/[x√(a²−x²)] = −(1/a)sech⁻¹(x/a)+C, 0&lt;x&lt;a</p>
+        <p class="math-line" dir="ltr">∫dx/[x√(a²+x²)] = −(1/a)csch⁻¹(x/a)+C, x&gt;0</p>
+        <h4>Example</h4>
+        <p class="math-line" dir="ltr">Expand, then integrate term by term: ∫(x²+3)²dx = x⁵/5+2x³+9x+C</p>
       </div>
     </details>
     <details class="reference-card" id="reference-10">
-      <summary><span class="lecture-no">10</span><span class="reference-summary-copy"><span class="reference-summary-title">Trigonometric integrals and substitution</span><span class="reference-summary-description">Power-reduction, product-to-sum identities, and choosing a useful substitution.</span></span><span class="lecture-tag">TRIG INTEGRALS</span></summary>
+      <summary><span class="lecture-no">10</span><span class="reference-summary-copy"><span class="reference-summary-title">Trigonometric integrals and substitution</span><span class="reference-summary-description">Power-reduction and product identities, key integral patterns, substitution steps, and examples.</span></span><span class="lecture-tag">TRIG INTEGRALS</span></summary>
       <div class="reference-content">
-        <h4>Useful trigonometric identities</h4>
-        <p class="math-line" dir="ltr">sin²x = [1−cos(2x)]/2; cos²x = [1+cos(2x)]/2; tan²x = sec²x−1; cot²x = csc²x−1</p>
-        <p class="math-line" dir="ltr">sin a cos b = [sin(a−b)+sin(a+b)]/2</p>
-        <p class="math-line" dir="ltr">sin a sin b = [cos(a−b)−cos(a+b)]/2; cos a cos b = [cos(a−b)+cos(a+b)]/2</p>
-        <h4>Power-reduction integrals</h4>
-        <p class="math-line" dir="ltr">∫sin²(ax)dx = x/2 − sin(2ax)/(4a) + C; ∫cos²(ax)dx = x/2 + sin(2ax)/(4a) + C, a ≠ 0</p>
-        <h4>Substitution pattern</h4>
-        <p>Choose u = g(x) when g′(x) is also present, so du = g′(x)dx and the integral becomes simpler in u.</p>
-        <p class="math-line" dir="ltr">∫[f(x)]ⁿ f′(x)dx = [f(x)]ⁿ⁺¹/(n+1) + C, n ≠ −1</p>
-        <p class="math-line" dir="ltr">∫f′(x)/f(x) dx = ln|f(x)| + C</p>
+        <h4>Trigonometric identities for integration</h4>
+        <p class="math-line" dir="ltr">sin²x=[1−cos(2x)]/2; cos²x=[1+cos(2x)]/2</p>
+        <p class="math-line" dir="ltr">tan²x=sec²x−1; cot²x=csc²x−1</p>
+        <p class="math-line" dir="ltr">sin a cos b=[sin(a−b)+sin(a+b)]/2</p>
+        <p class="math-line" dir="ltr">sin a sin b=[cos(a−b)−cos(a+b)]/2; cos a cos b=[cos(a−b)+cos(a+b)]/2</p>
+        <h4>Useful trigonometric antiderivatives</h4>
+        <p class="math-line" dir="ltr">∫tan x dx=−ln|cos x|+C; ∫cot x dx=ln|sin x|+C</p>
+        <p class="math-line" dir="ltr">∫sec x dx=ln|sec x+tan x|+C; ∫csc x dx=ln|csc x−cot x|+C</p>
+        <h4>Recognition rules</h4>
+        <p class="math-line" dir="ltr">∫[f(x)]ⁿf′(x)dx=[f(x)]ⁿ⁺¹/(n+1)+C, n≠−1</p>
+        <p class="math-line" dir="ltr">∫f′(x)/f(x)dx=ln|f(x)|+C</p>
+        <h4>Substitution method</h4>
+        <p>Choose u=g(x) when its derivative also appears. Find du=g′(x)dx, rewrite the whole integral in u, integrate, then substitute g(x) back.</p>
+        <p class="math-line" dir="ltr">∫F(g(x))g′(x)dx=G(g(x))+C, where G′=F</p>
+        <h4>Worked examples</h4>
+        <p class="math-line" dir="ltr">∫sin²(ax)dx=x/2−sin(2ax)/(4a)+C; ∫cos²(ax)dx=x/2+sin(2ax)/(4a)+C</p>
+        <p class="math-line" dir="ltr">∫sin(2x)cos(5x)dx=−cos(7x)/14+cos(3x)/6+C</p>
+        <p class="math-line" dir="ltr">∫(1+2sin(5x))dx=x−(2/5)cos(5x)+C</p>
+        <p class="math-line" dir="ltr">∫[tan(2x)+3sec(2x)]²dx=3sec(2x)+5tan(2x)−x+C</p>
+        <p class="math-line" dir="ltr">∫x⁴sin(x⁵)dx=−cos(x⁵)/5+C, u=x⁵</p>
+        <p class="math-line" dir="ltr">∫sin⁻¹x/√(1−x²)dx=(sin⁻¹x)²/2+C</p>
+        <p class="math-line" dir="ltr">∫dy/[y(1+(ln y)²)]=tan⁻¹(ln y)+C</p>
+        <p class="math-line" dir="ltr">∫sec²x·e^(2tan x)dx=e^(2tan x)/2+C</p>
+        <p class="math-line" dir="ltr">∫dx/(eˣ+e⁻ˣ)=tan⁻¹(eˣ)+C</p>
       </div>
     </details>
     <details class="reference-card" id="reference-11">
-      <summary><span class="lecture-no">11</span><span class="reference-summary-copy"><span class="reference-summary-title">Integration by parts and partial fractions</span><span class="reference-summary-description">Simplify products with integration by parts and rational functions with partial fractions.</span></span><span class="lecture-tag">TECHNIQUES</span></summary>
+      <summary><span class="lecture-no">11</span><span class="reference-summary-copy"><span class="reference-summary-title">Integration by parts and partial fractions</span><span class="reference-summary-description">Product integrals, rational decomposition patterns, and worked examples.</span></span><span class="lecture-tag">TECHNIQUES</span></summary>
       <div class="reference-content">
         <h4>Integration by parts</h4>
-        <p class="math-line" dir="ltr">∫u dv = uv − ∫v du</p>
-        <p>Choose u to become simpler when differentiated and dv to be straightforward to integrate. For repeated polynomial–exponential or polynomial–trigonometric products, apply the rule repeatedly or use a tabular layout.</p>
-        <h4>Partial fractions</h4>
-        <p>For a proper rational function, factor its denominator and split it into simpler fractions before integrating. For an improper rational function, divide first.</p>
-        <p class="math-line" dir="ltr">Distinct linear factors: A/(x−a) + B/(x−b); repeated factors: A₁/(x−a) + A₂/(x−a)² + ···</p>
-        <p class="math-line" dir="ltr">Irreducible quadratic factor Q(x): (Ax+B)/Q(x); ∫dx/(x−a) = ln|x−a| + C</p>
-        <h4>Example from the lecture</h4>
-        <p class="math-line" dir="ltr">(2x+3)/(x²−5x+6) = −7/(x−2) + 9/(x−3)</p>
-        <p class="math-line" dir="ltr">∫(2x+3)/(x²−5x+6)dx = −7ln|x−2| + 9ln|x−3| + C</p>
+        <p class="math-line" dir="ltr">∫u dv=uv−∫v du</p>
+        <p>The rule is the product rule rearranged. Choose u to become simpler when differentiated and dv to be straightforward to integrate. Find du and v, substitute in the formula, and repeat if needed.</p>
+        <h4>Examples</h4>
+        <p class="math-line" dir="ltr">∫x cos x dx=x sin x+cos x+C</p>
+        <p class="math-line" dir="ltr">∫x²e^(3x)dx=e^(3x)(x²/3−2x/9+2/27)+C</p>
+        <p class="math-line" dir="ltr">∫tan⁻¹x dx=x tan⁻¹x−(1/2)ln(1+x²)+C</p>
+        <p class="math-line" dir="ltr">∫x ln x dx=(x²/2)ln x−x²/4+C</p>
+        <h4>Partial fractions: choose the decomposition</h4>
+        <p>Make the rational function proper first (numerator degree smaller than denominator); use polynomial division if needed. Factor the denominator, match one term to every factor and repeated power, solve the constants, then integrate each term.</p>
+        <p class="math-line" dir="ltr">Distinct linear factors: A/(x−a)+B/(x−b)</p>
+        <p class="math-line" dir="ltr">Repeated linear factor (x−a)ᵐ: A₁/(x−a)+A₂/(x−a)²+···+Aₘ/(x−a)ᵐ</p>
+        <p class="math-line" dir="ltr">For irreducible Q(x)=ax²+bx+c: (A₁x+B₁)/Q(x)+(A₂x+B₂)/Q(x)²+···+(Aₘx+Bₘ)/Q(x)ᵐ</p>
+        <h4>Examples</h4>
+        <p class="math-line" dir="ltr">(2x+3)/(x²−5x+6)=−7/(x−2)+9/(x−3)</p>
+        <p class="math-line" dir="ltr">∫(2x+3)/(x²−5x+6)dx=−7ln|x−2|+9ln|x−3|+C</p>
+        <p class="math-line" dir="ltr">∫x/(x²−3x−4)dx=(4/5)ln|x−4|+(1/5)ln|x+1|+C</p>
+        <p class="math-line" dir="ltr">1/(x⁴−1)=1/[4(x−1)]−1/[4(x+1)]−1/[2(x²+1)]</p>
+        <p class="math-line" dir="ltr">∫dx/(x⁴−1)=(1/4)ln|x−1|−(1/4)ln|x+1|−(1/2)tan⁻¹x+C</p>
       </div>
     </details>
   </div>
@@ -230,97 +266,21 @@
     <p class="ai-note">AI can make mistakes. Check important results with the course rules. Text entered here is sent to the AI service; leave out personal information.</p>
   </section>
   <div class="tool-grid">
-    <article class="tool-card" id="functions-tools">
-      <div class="tool-top"><span class="tool-number">01 / LECTURE 01</span><span class="tool-icon">f ∘ g</span></div><h3>Function composition</h3><p>Enter two functions and evaluate f(g(x)) and g(f(x)) at your chosen value.</p>
-      <label for="composeF">f(x)</label><input class="formula-input" id="composeF" value="x^2 + 1" dir="ltr" autocomplete="off">
-      <label for="composeG">g(x)</label><input class="formula-input" id="composeG" value="sin(x)" dir="ltr" autocomplete="off">
-      <label for="composeX">Value of x</label><input id="composeX" type="number" value="1" step="any">
-      <button class="calc-btn secondary-btn" id="composeFunctions">Evaluate composition <span>↗</span></button><div class="result" id="composeResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Use * for multiplication, ^ for powers, and write functions like sin(x).</div>
-    </article>
-    <article class="tool-card" id="limits-tools">
-      <div class="tool-top"><span class="tool-number">02 / LECTURE 02</span><span class="tool-icon limit-icon">lim</span></div><h3>Estimate a limit</h3><p>Enter f(x), the point, and the direction. The tool estimates the limit numerically.</p>
-      <label for="limitExpr">f(x)</label><input class="formula-input" id="limitExpr" value="(x^2 - 1)/(x - 1)" dir="ltr" autocomplete="off">
-      <div class="field-row"><div><label for="limitAt">x approaches</label><input id="limitAt" type="number" value="1" step="any"></div><div><label for="limitSide">Direction</label><select id="limitSide"><option value="both">Both sides</option><option value="left">From the left</option><option value="right">From the right</option><option value="posInf">As x → +∞</option><option value="negInf">As x → −∞</option></select></div></div>
-      <button class="calc-btn" id="findLimit">Estimate limit <span>↗</span></button><div class="result" id="limitResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Numerical estimates can help you explore whether a limit exists.</div>
-    </article>
-    <article class="tool-card" id="continuity-tools">
-      <div class="tool-top"><span class="tool-number">02 / LECTURE 02</span><span class="tool-icon">↔</span></div><h3>Continuity at a point</h3><p>Compare f(a) with the one-sided limits to explore the behavior near a point.</p>
-      <label for="continuityExpr">f(x)</label><input class="formula-input" id="continuityExpr" value="(x^2 - 1)/(x - 1)" dir="ltr" autocomplete="off">
-      <label for="continuityAt">Point a</label><input id="continuityAt" type="number" value="1" step="any">
-      <button class="calc-btn secondary-btn" id="checkContinuity">Check continuity <span>↗</span></button><div class="result" id="continuityResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">This numerical classification is an estimate; review the definition and one-sided limits.</div>
-    </article>
-    <article class="tool-card" id="domain-tools">
-      <div class="tool-top"><span class="tool-number">01 / LECTURE 01</span><span class="tool-icon">D / R</span></div><h3>Domain, range &amp; symmetry</h3><p>Check a domain value, estimate the range over an interval, and explore symmetry.</p>
-      <label for="functionExpr">f(x)</label><input class="formula-input" id="functionExpr" value="x^2 - 3*x" dir="ltr" autocomplete="off">
-      <div class="field-row"><div><label for="domainX">Check x =</label><input id="domainX" type="number" value="2" step="any"></div><div><label for="rangeMin">Interval starts at x =</label><input id="rangeMin" type="number" value="-5" step="any"></div></div>
-      <label for="rangeMax">Interval ends at x =</label><input id="rangeMax" type="number" value="5" step="any">
-      <button class="calc-btn" id="checkFunction">Analyze function <span>↗</span></button><div class="result" id="functionResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Range and symmetry are numerical estimates on the selected interval; domain restrictions are shown when detected.</div>
-    </article>
-    <article class="tool-card" id="transcendental-tools">
-      <div class="tool-top"><span class="tool-number">03 / LECTURE 03</span><span class="tool-icon">ƒ(x)</span></div><h3>Trigonometric &amp; exponential functions</h3><p>Evaluate trigonometric and reciprocal functions, exponentials, logarithms, and hyperbolic functions.</p>
-      <label for="transType">Function</label><select id="transType"><option value="sin">sin(x)</option><option value="cos">cos(x)</option><option value="tan">tan(x)</option><option value="cot">cot(x)</option><option value="sec">sec(x)</option><option value="csc">csc(x)</option><option value="exp">eˣ</option><option value="ln">ln(x)</option><option value="sinh">sinh(x)</option><option value="cosh">cosh(x)</option><option value="tanh">tanh(x)</option><option value="coth">coth(x)</option><option value="sech">sech(x)</option><option value="csch">csch(x)</option></select>
-      <div class="field-row"><div><label for="transValue">Value of x</label><input id="transValue" type="number" value="0.5" step="any"></div><div><label for="transUnit">Angle unit</label><select id="transUnit"><option value="rad">Radians</option><option value="deg">Degrees</option></select></div></div>
-      <button class="calc-btn secondary-btn" id="calculateTrans">Calculate value <span>↗</span></button><div class="result" id="transResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Angle units apply to trigonometric functions; hyperbolic functions use radians.</div>
-    </article>
-    <article class="tool-card" id="inverse-tools">
-      <div class="tool-top"><span class="tool-number">01 &amp; 04 / LECTURES 01, 04</span><span class="tool-icon">f⁻¹</span></div><h3>Inverse functions &amp; logarithms</h3><p>Evaluate inverses of linear, exponential, trigonometric, and hyperbolic functions.</p>
-      <label for="inverseType">Choose a function or its inverse</label><select id="inverseType"><option value="linearInv">f(x)=a·x+b ⟶ f⁻¹(y)</option><option value="powerInv">f(x)=xⁿ ⟶ f⁻¹(y) (principal branch)</option><option value="asin">sin⁻¹(x)</option><option value="acos">cos⁻¹(x)</option><option value="atan">tan⁻¹(x)</option><option value="acot">cot⁻¹(x)</option><option value="asec">sec⁻¹(x)</option><option value="acsc">csc⁻¹(x)</option><option value="expInv">Inverse of eˣ: ln(x)</option><option value="lnInv">Inverse of ln(x): eˣ</option><option value="logInv">Inverse of logₐ(x): aˣ</option><option value="expBaseInv">Inverse of aˣ: logₐ(x)</option><option value="asinh">sinh⁻¹(x)</option><option value="acosh">cosh⁻¹(x)</option><option value="atanh">tanh⁻¹(x)</option><option value="acoth">coth⁻¹(x)</option><option value="asech">sech⁻¹(x)</option><option value="acsch">csch⁻¹(x)</option></select>
-      <div class="field-row"><div><label for="inverseValue">Value x or y</label><input id="inverseValue" type="number" value="0.5" step="any"></div><div><label for="inverseBase">Coefficient or base a</label><input id="inverseBase" type="number" value="2" step="any"></div></div>
-      <div class="field-row"><div><label for="inverseOffset">Constant b for a linear function</label><input id="inverseOffset" type="number" value="1" step="any"></div><div><label for="inversePower">Exponent n for xⁿ</label><input id="inversePower" type="number" value="3" step="any"></div></div>
-      <div class="field-row"><div><label for="inverseUnit">Inverse trig output unit</label><select id="inverseUnit"><option value="rad">Radians</option><option value="deg">Degrees</option></select></div><div></div></div>
-      <button class="calc-btn" id="calculateInverse">Evaluate inverse <span>↗</span></button><div class="result" id="inverseResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">For even powers, the principal branch uses x ≥ 0. A logarithm base must be positive and different from 1.</div>
-    </article>
-    <article class="tool-card" id="derivative-tools">
-      <div class="tool-top"><span class="tool-number">05–06 / LECTURES 05–06</span><span class="tool-icon">d/dx</span></div><h3>Differentiate an expression</h3><p>Apply core and inverse-function rules, then evaluate the first, second, or third derivative at a point.</p>
-      <label for="derivativeExpr">f(x)</label><input class="formula-input" id="derivativeExpr" value="(x^2 + 1)*sin(x)" dir="ltr" autocomplete="off">
-      <div class="field-row"><div><label for="derivativeX">Point x</label><input id="derivativeX" type="number" value="2" step="any"></div><div><label for="derivativeOrder">Derivative order</label><select id="derivativeOrder"><option value="1">First derivative</option><option value="2">Second derivative</option><option value="3">Third derivative</option></select></div></div>
-      <button class="calc-btn" id="differentiate">Differentiate <span>↗</span></button><div class="result" id="derivativeResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Use * for multiplication, for example (x^2+1)*sin(x).</div>
-    </article>
-    <article class="tool-card" id="log-diff-tools">
-      <div class="tool-top"><span class="tool-number">07 / LECTURE 07</span><span class="tool-icon">y′/y</span></div><h3>Logarithmic differentiation</h3><p>Use d/dx[ln|y|] = y′/y to differentiate products, quotients, and variable powers.</p>
-      <label for="logDiffExpr">y = f(x)</label><input class="formula-input" id="logDiffExpr" value="x^sin(x)" dir="ltr" autocomplete="off">
-      <label for="logDiffX">Point x</label><input id="logDiffX" type="number" value="2" step="any">
-      <button class="calc-btn secondary-btn" id="calculateLogDiff">Differentiate logarithmically <span>↗</span></button><div class="result" id="logDiffResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">The input must be differentiable and nonzero at the selected point.</div>
-    </article>
-    <article class="tool-card" id="series-tools">
-      <div class="tool-top"><span class="tool-number">07 / LECTURE 07</span><span class="tool-icon">Σ</span></div><h3>Taylor &amp; Maclaurin series</h3><p>Build a Taylor polynomial about a, or a Maclaurin polynomial when a = 0.</p>
-      <label for="seriesExpr">f(x)</label><input class="formula-input" id="seriesExpr" value="exp(x)" dir="ltr" autocomplete="off">
-      <div class="field-row"><div><label for="seriesCenter">Expansion center a</label><input id="seriesCenter" type="number" value="0" step="any"></div><div><label for="seriesOrder">Polynomial order</label><select id="seriesOrder"><option value="1">1st order</option><option value="2">2nd order</option><option value="3" selected>3rd order</option><option value="4">4th order</option><option value="5">5th order</option></select></div></div>
-      <label for="seriesTarget">Estimate f(x) at</label><input id="seriesTarget" type="number" value="1" step="any">
-      <button class="calc-btn" id="calculateSeries">Build Taylor polynomial <span>↗</span></button><div class="result" id="seriesResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">The polynomial is a local approximation; accuracy depends on the function, center, and order.</div>
-    </article>
-    <article class="tool-card" id="implicit-tools">
-  <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Implicit differentiation</h3><p>Estimate dy/dx for an implicit relation F(x,y)=0 at a chosen point.</p>
-  <label for="implicitExpr">Implicit relation F(x,y) = 0</label><input class="formula-input" id="implicitExpr" value="x^2 + y^2 - 25" dir="ltr" autocomplete="off">
-  <div class="field-row"><div><label for="implicitX">Point x</label><input id="implicitX" type="number" value="3" step="any"></div><div><label for="implicitY">Point y</label><input id="implicitY" type="number" value="4" step="any"></div></div>
-  <button class="calc-btn secondary-btn" id="calculateImplicit">Find implicit dy/dx <span>↗</span></button><div class="result" id="implicitResult" aria-live="polite">Your result will appear here.</div>
-</article>
-<article class="tool-card" id="parametric-tools">
-  <div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Parametric derivatives</h3><p>Find dy/dx for x(t) and y(t) at a chosen parameter value.</p>
-  <div class="field-row"><div><label for="paramX">x(t)</label><input class="formula-input" id="paramX" value="t^2" dir="ltr" autocomplete="off"></div><div><label for="paramY">y(t)</label><input class="formula-input" id="paramY" value="t^3" dir="ltr" autocomplete="off"></div></div>
-  <div class="field-row parametric-actions"><div><label for="paramT">Parameter t</label><input id="paramT" type="number" value="2" step="any"></div><button class="calc-btn" id="calculateParametric">Find parametric dy/dx <span>↗</span></button></div>
-  <div class="result" id="parametricResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Uses numerical slopes near the chosen point. Write the parameter as t.</div>
-</article>
+    <article class="tool-card" id="functions-tools"><div class="tool-top"><span class="tool-number">01 / LECTURE 01</span><span class="tool-icon">f ∘ g</span></div><h3>Function composition</h3><p>Enter two functions and evaluate f(g(x)) and g(f(x)) at your chosen value.</p><label for="composeF">f(x)</label><input class="formula-input" id="composeF" value="x^2 + 1" dir="ltr" autocomplete="off"><label for="composeG">g(x)</label><input class="formula-input" id="composeG" value="sin(x)" dir="ltr" autocomplete="off"><label for="composeX">Value of x</label><input id="composeX" type="number" value="1" step="any"><button class="calc-btn secondary-btn" id="composeFunctions">Evaluate composition <span>↗</span></button><div class="result" id="composeResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Use * for multiplication, ^ for powers, and write functions like sin(x).</div></article>
+    <article class="tool-card" id="limits-tools"><div class="tool-top"><span class="tool-number">02 / LECTURE 02</span><span class="tool-icon limit-icon">lim</span></div><h3>Estimate a limit</h3><p>Enter f(x), the point, and the direction. The tool estimates the limit numerically.</p><label for="limitExpr">f(x)</label><input class="formula-input" id="limitExpr" value="(x^2 - 1)/(x - 1)" dir="ltr" autocomplete="off"><div class="field-row"><div><label for="limitAt">x approaches</label><input id="limitAt" type="number" value="1" step="any"></div><div><label for="limitSide">Direction</label><select id="limitSide"><option value="both">Both sides</option><option value="left">From the left</option><option value="right">From the right</option><option value="posInf">As x → +∞</option><option value="negInf">As x → −∞</option></select></div></div><button class="calc-btn" id="findLimit">Estimate limit <span>↗</span></button><div class="result" id="limitResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Numerical estimates can help you explore whether a limit exists.</div></article>
+    <article class="tool-card" id="continuity-tools"><div class="tool-top"><span class="tool-number">02 / LECTURE 02</span><span class="tool-icon">↔</span></div><h3>Continuity at a point</h3><p>Compare f(a) with the one-sided limits to explore the behavior near a point.</p><label for="continuityExpr">f(x)</label><input class="formula-input" id="continuityExpr" value="(x^2 - 1)/(x - 1)" dir="ltr" autocomplete="off"><label for="continuityAt">Point a</label><input id="continuityAt" type="number" value="1" step="any"><button class="calc-btn secondary-btn" id="checkContinuity">Check continuity <span>↗</span></button><div class="result" id="continuityResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">This numerical classification is an estimate; review the definition and one-sided limits.</div></article>
+    <article class="tool-card" id="domain-tools"><div class="tool-top"><span class="tool-number">01 / LECTURE 01</span><span class="tool-icon">D / R</span></div><h3>Domain, range &amp; symmetry</h3><p>Check a domain value, estimate the range over an interval, and explore symmetry.</p><label for="functionExpr">f(x)</label><input class="formula-input" id="functionExpr" value="x^2 - 3*x" dir="ltr" autocomplete="off"><div class="field-row"><div><label for="domainX">Check x =</label><input id="domainX" type="number" value="2" step="any"></div><div><label for="rangeMin">Interval starts at x =</label><input id="rangeMin" type="number" value="-5" step="any"></div></div><label for="rangeMax">Interval ends at x =</label><input id="rangeMax" type="number" value="5" step="any"><button class="calc-btn" id="checkFunction">Analyze function <span>↗</span></button><div class="result" id="functionResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Range and symmetry are numerical estimates on the selected interval; domain restrictions are shown when detected.</div></article>
+    <article class="tool-card" id="transcendental-tools"><div class="tool-top"><span class="tool-number">03 / LECTURE 03</span><span class="tool-icon">ƒ(x)</span></div><h3>Trigonometric &amp; exponential functions</h3><p>Evaluate trigonometric and reciprocal functions, exponentials, logarithms, and hyperbolic functions.</p><label for="transType">Function</label><select id="transType"><option value="sin">sin(x)</option><option value="cos">cos(x)</option><option value="tan">tan(x)</option><option value="cot">cot(x)</option><option value="sec">sec(x)</option><option value="csc">csc(x)</option><option value="exp">eˣ</option><option value="ln">ln(x)</option><option value="sinh">sinh(x)</option><option value="cosh">cosh(x)</option><option value="tanh">tanh(x)</option><option value="coth">coth(x)</option><option value="sech">sech(x)</option><option value="csch">csch(x)</option></select><div class="field-row"><div><label for="transValue">Value of x</label><input id="transValue" type="number" value="0.5" step="any"></div><div><label for="transUnit">Angle unit</label><select id="transUnit"><option value="rad">Radians</option><option value="deg">Degrees</option></select></div></div><button class="calc-btn secondary-btn" id="calculateTrans">Calculate value <span>↗</span></button><div class="result" id="transResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Angle units apply to trigonometric functions; hyperbolic functions use radians.</div></article>
+    <article class="tool-card" id="inverse-tools"><div class="tool-top"><span class="tool-number">01 &amp; 04 / LECTURES 01, 04</span><span class="tool-icon">f⁻¹</span></div><h3>Inverse functions &amp; logarithms</h3><p>Evaluate inverses of linear, exponential, trigonometric, and hyperbolic functions.</p><label for="inverseType">Choose a function or its inverse</label><select id="inverseType"><option value="linearInv">f(x)=a·x+b ⟶ f⁻¹(y)</option><option value="powerInv">f(x)=xⁿ ⟶ f⁻¹(y) (principal branch)</option><option value="asin">sin⁻¹(x)</option><option value="acos">cos⁻¹(x)</option><option value="atan">tan⁻¹(x)</option><option value="acot">cot⁻¹(x)</option><option value="asec">sec⁻¹(x)</option><option value="acsc">csc⁻¹(x)</option><option value="expInv">Inverse of eˣ: ln(x)</option><option value="lnInv">Inverse of ln(x): eˣ</option><option value="logInv">Inverse of logₐ(x): aˣ</option><option value="expBaseInv">Inverse of aˣ: logₐ(x)</option><option value="asinh">sinh⁻¹(x)</option><option value="acosh">cosh⁻¹(x)</option><option value="atanh">tanh⁻¹(x)</option><option value="acoth">coth⁻¹(x)</option><option value="asech">sech⁻¹(x)</option><option value="acsch">csch⁻¹(x)</option></select><div class="field-row"><div><label for="inverseValue">Value x or y</label><input id="inverseValue" type="number" value="0.5" step="any"></div><div><label for="inverseBase">Coefficient or base a</label><input id="inverseBase" type="number" value="2" step="any"></div></div><div class="field-row"><div><label for="inverseOffset">Constant b for a linear function</label><input id="inverseOffset" type="number" value="1" step="any"></div><div><label for="inversePower">Exponent n for xⁿ</label><input id="inversePower" type="number" value="3" step="any"></div></div><div class="field-row"><div><label for="inverseUnit">Inverse trig output unit</label><select id="inverseUnit"><option value="rad">Radians</option><option value="deg">Degrees</option></select></div><div></div></div><button class="calc-btn" id="calculateInverse">Evaluate inverse <span>↗</span></button><div class="result" id="inverseResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">For even powers, the principal branch uses x ≥ 0. A logarithm base must be positive and different from 1.</div></article>
+    <article class="tool-card" id="derivative-tools"><div class="tool-top"><span class="tool-number">05–06 / LECTURES 05–06</span><span class="tool-icon">d/dx</span></div><h3>Differentiate an expression</h3><p>Apply core and inverse-function rules, then evaluate the first, second, or third derivative at a point.</p><label for="derivativeExpr">f(x)</label><input class="formula-input" id="derivativeExpr" value="(x^2 + 1)*sin(x)" dir="ltr" autocomplete="off"><div class="field-row"><div><label for="derivativeX">Point x</label><input id="derivativeX" type="number" value="2" step="any"></div><div><label for="derivativeOrder">Derivative order</label><select id="derivativeOrder"><option value="1">First derivative</option><option value="2">Second derivative</option><option value="3">Third derivative</option></select></div></div><button class="calc-btn" id="differentiate">Differentiate <span>↗</span></button><div class="result" id="derivativeResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Use * for multiplication, for example (x^2+1)*sin(x).</div></article>
+    <article class="tool-card" id="log-diff-tools"><div class="tool-top"><span class="tool-number">07 / LECTURE 07</span><span class="tool-icon">y′/y</span></div><h3>Logarithmic differentiation</h3><p>Use d/dx[ln|y|] = y′/y to differentiate products, quotients, and variable powers.</p><label for="logDiffExpr">y = f(x)</label><input class="formula-input" id="logDiffExpr" value="x^sin(x)" dir="ltr" autocomplete="off"><label for="logDiffX">Point x</label><input id="logDiffX" type="number" value="2" step="any"><button class="calc-btn secondary-btn" id="calculateLogDiff">Differentiate logarithmically <span>↗</span></button><div class="result" id="logDiffResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">The input must be differentiable and nonzero at the selected point.</div></article>
+    <article class="tool-card" id="series-tools"><div class="tool-top"><span class="tool-number">07 / LECTURE 07</span><span class="tool-icon">Σ</span></div><h3>Taylor &amp; Maclaurin series</h3><p>Build a Taylor polynomial about a, or a Maclaurin polynomial when a = 0.</p><label for="seriesExpr">f(x)</label><input class="formula-input" id="seriesExpr" value="exp(x)" dir="ltr" autocomplete="off"><div class="field-row"><div><label for="seriesCenter">Expansion center a</label><input id="seriesCenter" type="number" value="0" step="any"></div><div><label for="seriesOrder">Polynomial order</label><select id="seriesOrder"><option value="1">1st order</option><option value="2">2nd order</option><option value="3" selected>3rd order</option><option value="4">4th order</option><option value="5">5th order</option></select></div></div><label for="seriesTarget">Estimate f(x) at</label><input id="seriesTarget" type="number" value="1" step="any"><button class="calc-btn" id="calculateSeries">Build Taylor polynomial <span>↗</span></button><div class="result" id="seriesResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">The polynomial is a local approximation; accuracy depends on the function, center, and order.</div></article>
+    <article class="tool-card" id="implicit-tools"><div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Implicit differentiation</h3><p>Estimate dy/dx for an implicit relation F(x,y)=0 at a chosen point.</p><label for="implicitExpr">Implicit relation F(x,y) = 0</label><input class="formula-input" id="implicitExpr" value="x^2 + y^2 - 25" dir="ltr" autocomplete="off"><div class="field-row"><div><label for="implicitX">Point x</label><input id="implicitX" type="number" value="3" step="any"></div><div><label for="implicitY">Point y</label><input id="implicitY" type="number" value="4" step="any"></div></div><button class="calc-btn secondary-btn" id="calculateImplicit">Find implicit dy/dx <span>↗</span></button><div class="result" id="implicitResult" aria-live="polite">Your result will appear here.</div></article>
+    <article class="tool-card" id="parametric-tools"><div class="tool-top"><span class="tool-number">06 / LECTURE 06</span><span class="tool-icon">dy/dx</span></div><h3>Parametric derivatives</h3><p>Find dy/dx for x(t) and y(t) at a chosen parameter value.</p><div class="field-row"><div><label for="paramX">x(t)</label><input class="formula-input" id="paramX" value="t^2" dir="ltr" autocomplete="off"></div><div><label for="paramY">y(t)</label><input class="formula-input" id="paramY" value="t^3" dir="ltr" autocomplete="off"></div></div><div class="field-row parametric-actions"><div><label for="paramT">Parameter t</label><input id="paramT" type="number" value="2" step="any"></div><button class="calc-btn" id="calculateParametric">Find parametric dy/dx <span>↗</span></button></div><div class="result" id="parametricResult" aria-live="polite">Your result will appear here.</div><div class="tool-foot">Uses numerical slopes near the chosen point. Write the parameter as t.</div></article>
   </div>
-  <section class="graph-panel" id="graphs" aria-labelledby="graph-heading">
-    <div class="graph-copy"><div class="eyebrow"><i></i> LECTURES 03–04</div><h3 id="graph-heading">Explore course function graphs</h3><p>Choose a function to see its graph and key properties. Inverse trigonometric graphs use the principal branches from Lecture 4.</p>
-      <label for="trigGraphType">Function to graph</label>
-      <select id="trigGraphType">
-        <optgroup label="Trigonometric functions"><option value="sin">y = sin x</option><option value="cos">y = cos x</option><option value="tan">y = tan x</option><option value="cot">y = cot x</option><option value="sec">y = sec x</option><option value="csc">y = csc x</option></optgroup>
-        <optgroup label="Inverse trigonometric functions"><option value="asin">y = sin⁻¹ x</option><option value="acos">y = cos⁻¹ x</option><option value="atan">y = tan⁻¹ x</option></optgroup>
-        <optgroup label="Exponential &amp; logarithmic"><option value="exp">y = eˣ</option><option value="ln">y = ln x</option></optgroup>
-        <optgroup label="Hyperbolic functions"><option value="sinh">y = sinh x</option><option value="cosh">y = cosh x</option><option value="tanh">y = tanh x</option><option value="coth">y = coth x</option><option value="sech">y = sech x</option><option value="csch">y = csch x</option></optgroup>
-      </select>
-      <div class="graph-facts" id="graphFacts" aria-live="polite">Domain: all real numbers · Range: [−1, 1] · Period: 2π</div>
-    </div>
-    <div class="graph-visual">
-      <div class="graph-legend"><span id="graphEquation">y = sin x</span><span>Standard axis scale</span></div>
-      <svg id="trigGraph" viewBox="0 0 760 420" role="img" aria-label="Graph of y equals sine x"></svg>
-    </div>
-  </section>
+  <section class="graph-panel" id="graphs" aria-labelledby="graph-heading"><div class="graph-copy"><div class="eyebrow"><i></i> LECTURES 03–04</div><h3 id="graph-heading">Explore course function graphs</h3><p>Choose a function to see its graph and key properties. Inverse trigonometric graphs use the principal branches from Lecture 4.</p><label for="trigGraphType">Function to graph</label><select id="trigGraphType"><optgroup label="Trigonometric functions"><option value="sin">y = sin x</option><option value="cos">y = cos x</option><option value="tan">y = tan x</option><option value="cot">y = cot x</option><option value="sec">y = sec x</option><option value="csc">y = csc x</option></optgroup><optgroup label="Inverse trigonometric functions"><option value="asin">y = sin⁻¹ x</option><option value="acos">y = cos⁻¹ x</option><option value="atan">y = tan⁻¹ x</option></optgroup><optgroup label="Exponential &amp; logarithmic"><option value="exp">y = eˣ</option><option value="ln">y = ln x</option></optgroup><optgroup label="Hyperbolic functions"><option value="sinh">y = sinh x</option><option value="cosh">y = cosh x</option><option value="tanh">y = tanh x</option><option value="coth">y = coth x</option><option value="sech">y = sech x</option><option value="csch">y = csch x</option></optgroup></select><div class="graph-facts" id="graphFacts" aria-live="polite">Domain: all real numbers · Range: [−1, 1] · Period: 2π</div></div><div class="graph-visual"><div class="graph-legend"><span id="graphEquation">y = sin x</span><span>Standard axis scale</span></div><svg id="trigGraph" viewBox="0 0 760 420" role="img" aria-label="Graph of y equals sine x"></svg></div></section>
   <p class="scope-note"><span>ⓘ</span> Enter expressions using x, + − * / ^, and parentheses. Supported functions include sin(x), cos(x), ln(x), exp(x), sqrt(x), and hyperbolic functions. Limits, continuity, and range are numerical estimates, not symbolic proofs.</p>
 </section>
-
 <section class="bottom-banner"><div><span class="eyebrow"><i></i> ONE STEP AT A TIME</span><h2>Every rule starts<br>with a simple idea.</h2><span class="banner-star" aria-hidden="true">✳</span></div><div class="banner-right"><p>Use the tools for a quick review, then write out the solution steps to make the ideas stick.</p><a href="#tools">Back to the tools <span>↗</span></a></div></section>
 </main>
 <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">∑</span><span>Math<span class="brand-light">.one</span><small>MATHEMATICS I</small></span></a><span>An interactive Mathematics 1 course project</span><span>Made for focused learning <b>✳</b></span></footer>
