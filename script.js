@@ -228,6 +228,15 @@ function tendsUnbounded(values) {
   const m=values.map(Math.abs);
   return m.at(-1)>1e5 && m.at(-1)>m.at(-2)*5 && m.at(-2)>m.at(-3)*5;
 }
+function unboundedDirection(values){
+  if(values.length<3)return 0;
+  const m=values.map(Math.abs),last=values.at(-1);
+  if(tendsUnbounded(values))return last>0?1:-1;
+  const inc=m.slice(1).map((v,k)=>v-m[k]);
+  const rising=inc.every(d=>d>0),keepsGrowing=inc.at(-1)>=0.5*inc.at(-2);
+  return (rising&&keepsGrowing&&m.at(-1)>=8)?(last>0?1:-1):0;
+}
+const infLabel=d=>d>0?'+∞':'−∞';
 function close(a,b,tol=1e-4){ return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol*(1+Math.max(Math.abs(a),Math.abs(b))); }
 
 // LECTURE 01: compositions, a pointwise domain check, and a numerical parity hint.
@@ -259,14 +268,16 @@ if ($('findLimit')) $('findLimit').addEventListener('click',()=>{
     const node=parseExpression($('limitExpr').value),at=readNum('limitAt'),side=$('limitSide').value;
     if(side==='posInf'||side==='negInf'){
       const sign=side==='posInf'?1:-1,vals=[];
-      for(const n of [100,1000,10000]){try{vals.push(evaluate(node,sign*n));}catch{}}
+      for(const n of [1,10,100,1000,10000]){try{vals.push(evaluate(node,sign*n));}catch{}}
       if(!vals.length) throw new Error('The expression is undefined for large values.');
-      show('limitResult',`As x → ${side==='posInf'?'+∞':'−∞'}: f(x) ≈ ${vals.map(fmt).join(' ← ')}\nLast estimate: ${fmt(vals.at(-1))} (numerical estimate)`); return;
+      {const dir=unboundedDirection(vals);show('limitResult',`As x → ${side==='posInf'?'+∞':'−∞'}: f(x) ≈ ${vals.map(fmt).join(' ← ')}\n`+(dir?`The values grow without bound: f(x) → ${infLabel(dir)} (the limit does not exist as a finite number).`:`Last estimate: ${fmt(vals.at(-1))} (numerical estimate)`));} return;
     }
     const left=side==='right'?null:estimateSide(node,at,'left');
     const right=side==='left'?null:estimateSide(node,at,'right');
-    if(side==='left') show('limitResult',left===null?'The left-hand limit is undefined.':`From the left: f(x) ≈ ${fmt(left)} (numerical estimate)`);
-    else if(side==='right') show('limitResult',right===null?'The right-hand limit is undefined.':`From the right: f(x) ≈ ${fmt(right)} (numerical estimate)`);
+    const dl=side==='right'?0:unboundedDirection(sampleSide(node,at,'left')),dr=side==='left'?0:unboundedDirection(sampleSide(node,at,'right'));
+    if(side==='left') show('limitResult',left===null?'The left-hand limit is undefined.':dl?`From the left: f(x) grows without bound → ${infLabel(dl)} (no finite limit).`:`From the left: f(x) ≈ ${fmt(left)} (numerical estimate)`);
+    else if(side==='right') show('limitResult',right===null?'The right-hand limit is undefined.':dr?`From the right: f(x) grows without bound → ${infLabel(dr)} (no finite limit).`:`From the right: f(x) ≈ ${fmt(right)} (numerical estimate)`);
+    else if(dl||dr) show('limitResult',`From the left: ${dl?'→ '+infLabel(dl):fmt(left)} · From the right: ${dr?'→ '+infLabel(dr):fmt(right)}\n${dl&&dl===dr?`Both sides → ${infLabel(dl)}: f(x) → ${infLabel(dl)} (the limit does not exist as a finite number).`:'The one-sided behaviors differ, so the two-sided limit does not exist.'}`);
     else if(left===null||right===null) show('limitResult',`From the left: ${left===null?'undefined':fmt(left)}\nFrom the right: ${right===null?'undefined':fmt(right)}\nThe limit cannot be confirmed numerically.`);
     else show('limitResult',`From the left: ${fmt(left)} · From the right: ${fmt(right)}\n${close(left,right)?`The limit appears to exist ≈ ${fmt((left+right)/2)}`:'The values differ; the two-sided limit likely does not exist.'}`);
   } catch(e) { show('limitResult',e.message); }
@@ -278,7 +289,7 @@ if ($('checkContinuity')) $('checkContinuity').addEventListener('click',()=>{
     const leftValues=sampleSide(node,a,'left'),rightValues=sampleSide(node,a,'right');
     const left=leftValues.length?leftValues.at(-1):null,right=rightValues.length?rightValues.at(-1):null;
     let verdict;
-    if(tendsUnbounded(leftValues)||tendsUnbounded(rightValues)) verdict='Values grow without bound near the point: a possible infinite discontinuity.';
+    if(unboundedDirection(leftValues)||unboundedDirection(rightValues)) verdict='Values grow without bound near the point: a possible infinite discontinuity.';
     else if(left!==null&&right!==null&&!close(left,right)) verdict='The one-sided limits differ: a possible jump discontinuity.';
     else if(left===null||right===null) verdict='One of the one-sided limits could not be estimated near the point.';
     else if(at===null) verdict='The limit appears to exist, but f(a) is undefined: a possible removable discontinuity.';
@@ -489,7 +500,8 @@ document.querySelectorAll('.formula-input').forEach(input=>{
   const keys=[
     {label:'x',value:'x'},{label:'y',value:'y',only:['implicitExpr']},{label:'t',value:'t',only:['paramX','paramY']},
     {label:'π',value:'pi'},{label:'e',value:'e'},{label:'^',value:'^'},{label:'x²',value:'^2'},{label:'x³',value:'^3'},
-    {label:'√',value:'sqrt()',caret:5},{label:'(',value:'('},{label:')',value:')'},
+    {label:'√',value:'sqrt()',caret:5},{label:'a/b',value:'()/()',caret:1},{label:'(',value:'('},{label:')',value:')'},
+    {label:'½',value:'1/2'},{label:'⅓',value:'1/3'},{label:'¼',value:'1/4'},{label:'⅔',value:'2/3'},{label:'¾',value:'3/4'},
     {label:'+',value:'+'},{label:'−',value:'-'},{label:'×',value:'*'},{label:'÷',value:'/'},
     {label:'sin(',value:'sin()',caret:4},{label:'cos(',value:'cos()',caret:4},{label:'tan(',value:'tan()',caret:4},
     {label:'ln(',value:'ln()',caret:3},{label:'log(',value:'log()',caret:4},{label:'exp(',value:'exp()',caret:4},
@@ -511,9 +523,273 @@ document.querySelectorAll('.formula-input').forEach(input=>{
   toggle.addEventListener('click',()=>{const isOpen=keyboard.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(isOpen));});
   keyboardWrap.append(toggle,keyboard);entry.parentNode.insertBefore(keyboardWrap,entry.nextSibling);
 });
+const aiProblemField=document.getElementById('aiProblem');
+if(aiProblemField){
+  let savedAiSelection={start:aiProblemField.selectionStart??aiProblemField.value.length,end:aiProblemField.selectionEnd??aiProblemField.value.length};
+  const rememberAiSelection=()=>{savedAiSelection={start:aiProblemField.selectionStart??aiProblemField.value.length,end:aiProblemField.selectionEnd??aiProblemField.value.length};};
+  ['select','keyup','click','mouseup','input','blur'].forEach(type=>aiProblemField.addEventListener(type,rememberAiSelection));
+
+  const keyboardWrap=document.createElement('div');keyboardWrap.className='math-keyboard-wrap';
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='math-keyboard-toggle';toggle.textContent='⌨ Math keyboard';toggle.setAttribute('aria-expanded','false');
+  const keyboard=document.createElement('div');keyboard.className='math-keyboard';keyboard.setAttribute('role','group');keyboard.setAttribute('aria-label','Math symbols');
+  const keys=[
+    {label:'x',value:'x'},{label:'y',value:'y'},{label:'t',value:'t'},
+    {label:'π',value:'π'},{label:'e',value:'e'},{label:'∞',value:'∞'},{label:'^',value:'^'},{label:'x²',value:'^2'},{label:'x³',value:'^3'},
+    {label:'√',value:'sqrt()',caret:5},{label:'a/b',value:'()/()',caret:1},{label:'(',value:'('},{label:')',value:')'},
+    {label:'½',value:'1/2'},{label:'⅓',value:'1/3'},{label:'¼',value:'1/4'},{label:'⅔',value:'2/3'},{label:'¾',value:'3/4'},
+    {label:'+',value:'+'},{label:'−',value:'−'},{label:'×',value:'×'},{label:'÷',value:'÷'},
+    {label:'±',value:'±'},{label:'≤',value:'≤'},{label:'≥',value:'≥'},{label:'≠',value:'≠'},
+    {label:'sin(',value:'sin()',caret:4},{label:'cos(',value:'cos()',caret:4},{label:'tan(',value:'tan()',caret:4},
+    {label:'ln(',value:'ln()',caret:3},{label:'log(',value:'log()',caret:4},{label:'exp(',value:'exp()',caret:4},
+    {label:'sin⁻¹(',value:'asin()',caret:5},{label:'cos⁻¹(',value:'acos()',caret:5},{label:'tan⁻¹(',value:'atan()',caret:5}
+  ];
+  for(const key of keys){
+    const button=document.createElement('button');button.type='button';button.className='math-key';button.textContent=key.label;button.setAttribute('aria-label',key.label);button.title=key.label;
+    button.addEventListener('mousedown',event=>event.preventDefault());
+    button.addEventListener('click',()=>{
+      const start=Math.min(savedAiSelection.start,aiProblemField.value.length),end=Math.min(savedAiSelection.end,aiProblemField.value.length);
+      aiProblemField.value=aiProblemField.value.slice(0,start)+key.value+aiProblemField.value.slice(end);
+      const cursor=start+(key.caret??key.value.length);
+      aiProblemField.focus();aiProblemField.setSelectionRange(cursor,cursor);rememberAiSelection();aiProblemField.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    keyboard.append(button);
+  }
+  toggle.setAttribute('aria-controls','math-keyboard-aiProblem');keyboard.id='math-keyboard-aiProblem';
+  toggle.addEventListener('click',()=>{const isOpen=keyboard.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(isOpen));});
+  keyboardWrap.append(toggle,keyboard);aiProblemField.parentNode.insertBefore(keyboardWrap,aiProblemField.nextSibling);
+}
 document.querySelectorAll('.formula-input').forEach(input=>input.addEventListener('keydown',event=>{
   if(event.key==='Enter'){
     const button=input.closest('.tool-card')?.querySelector('.calc-btn');
     if(button)button.click();
   }
 }));
+
+// Combine the lecture reference, calculators, and function graph in one expandable panel.
+function setupUnifiedAccordion() {
+  const referenceSection = document.querySelector('.reference.section');
+  const referenceGrid = referenceSection?.querySelector('.reference-grid');
+  const toolkit = document.querySelector('.tool-grid');
+  if (!toolkit) return;
+
+  const referenceCards = referenceGrid ? [...referenceGrid.querySelectorAll(':scope > .reference-card')] : [];
+  const firstTool = toolkit.querySelector(':scope > .tool-card');
+  if (referenceCards.length) {
+    const referenceLabel = document.createElement('div');
+    referenceLabel.className = 'accordion-group-label';
+    referenceLabel.textContent = 'REFERENCE · LECTURES 01–07, 09–11';
+    toolkit.insertBefore(referenceLabel, firstTool);
+    referenceCards.forEach((card, index) => {
+      card.id = index === 0 ? 'reference' : (card.id || `reference-lecture-${String(index + 1).padStart(2,'0')}`);
+      card.classList.add('unified-accordion-item');
+      card.open = false;
+      toolkit.insertBefore(card, firstTool);
+    });
+    const toolsLabel = document.createElement('div');
+    toolsLabel.className = 'accordion-group-label';
+    toolsLabel.textContent = 'CALCULATORS · LECTURES 01–07';
+    toolkit.insertBefore(toolsLabel, firstTool);
+    referenceSection.remove();
+  }
+
+  const cards = [...toolkit.querySelectorAll(':scope > .tool-card')];
+  cards.forEach((card, index) => {
+    const top = card.querySelector(':scope > .tool-top');
+    const title = card.querySelector(':scope > h3');
+    if (!top || !title) return;
+
+    const number = top.querySelector('.tool-number');
+    const icon = top.querySelector('.tool-icon');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'tool-card-trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const main = document.createElement('span');
+    main.className = 'tool-card-trigger-main';
+    if (number) main.append(number);
+    const heading = document.createElement('span');
+    heading.className = 'tool-card-trigger-title';
+    heading.setAttribute('role', 'heading');
+    heading.setAttribute('aria-level', '3');
+    heading.textContent = title.textContent.trim();
+    main.append(heading);
+
+    const indicator = document.createElement('span');
+    indicator.className = 'tool-card-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    if (icon) trigger.append(main, icon, indicator);
+    else trigger.append(main, indicator);
+
+    const panel = document.createElement('div');
+    panel.className = 'tool-card-content';
+    panel.id = `tool-body-${card.id || index + 1}`;
+    panel.hidden = true;
+    trigger.setAttribute('aria-controls', panel.id);
+    [...card.children].forEach(child => {
+      if (child !== top && child !== title) panel.append(child);
+    });
+    card.replaceChildren(trigger, panel);
+    card.classList.add('tool-accordion-item', 'unified-accordion-item');
+  });
+
+  const graphPanel = document.querySelector('.graph-panel');
+  if (graphPanel) {
+    const graphItem = document.createElement('details');
+    graphItem.id = 'graphs';
+    graphItem.className = 'unified-accordion-item graph-accordion-item';
+    const summary = document.createElement('summary');
+    summary.className = 'graph-accordion-summary';
+    const main = document.createElement('span');
+    main.className = 'tool-card-trigger-main';
+    const number = document.createElement('span');
+    number.className = 'tool-number';
+    number.textContent = '03–04 / LECTURES 03–04';
+    const heading = document.createElement('span');
+    heading.className = 'tool-card-trigger-title';
+    heading.setAttribute('role', 'heading');
+    heading.setAttribute('aria-level', '3');
+    heading.textContent = 'Function graphs';
+    main.append(number, heading);
+    const icon = document.createElement('span');
+    icon.className = 'tool-icon';
+    icon.textContent = 'y=f(x)';
+    const indicator = document.createElement('span');
+    indicator.className = 'tool-card-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    summary.append(main, icon, indicator);
+
+    const graphLabel = document.createElement('div');
+    graphLabel.className = 'accordion-group-label';
+    graphLabel.textContent = 'GRAPHS · TRIGONOMETRIC, INVERSE & OTHER COURSE FUNCTIONS';
+    const graphContent = document.createElement('div');
+    graphContent.className = 'graph-accordion-content';
+    [...graphPanel.children].forEach(child => graphContent.append(child));
+    graphItem.append(summary, graphContent);
+    graphPanel.remove();
+    toolkit.append(graphLabel, graphItem);
+  }
+
+  const items = [...toolkit.querySelectorAll('.unified-accordion-item')];
+  const closeItem = item => {
+    if (item.tagName === 'DETAILS') {
+      item.open = false;
+      return;
+    }
+    const trigger = item.querySelector(':scope > .tool-card-trigger');
+    const panel = item.querySelector(':scope > .tool-card-content');
+    if (trigger && panel) {
+      trigger.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      item.classList.remove('is-open');
+    }
+  };
+  const closeOthers = current => items.forEach(item => { if (item !== current) closeItem(item); });
+
+  items.forEach(item => {
+    if (item.tagName === 'DETAILS') {
+      item.addEventListener('toggle', () => { if (item.open) closeOthers(item); });
+      return;
+    }
+    const trigger = item.querySelector(':scope > .tool-card-trigger');
+    const panel = item.querySelector(':scope > .tool-card-content');
+    if (!trigger || !panel) return;
+    trigger.addEventListener('click', () => {
+      const opening = trigger.getAttribute('aria-expanded') !== 'true';
+      if (opening) closeOthers(item);
+      trigger.setAttribute('aria-expanded', String(opening));
+      panel.hidden = !opening;
+      item.classList.toggle('is-open', opening);
+    });
+  });
+
+  const openCardFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const item = items.find(entry => entry.id === id);
+    if (!item) return;
+    if (item.tagName === 'DETAILS') item.open = true;
+    else {
+      const trigger = item.querySelector(':scope > .tool-card-trigger');
+      if (trigger && trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
+    }
+  };
+  window.addEventListener('hashchange', openCardFromHash);
+  requestAnimationFrame(openCardFromHash);
+}
+setupUnifiedAccordion();
+
+// General AI solver: supports open-ended math questions and solution checking.
+const aiMode = $('aiMode');
+const aiWorkWrap = $('aiWorkWrap');
+const aiProblem = $('aiProblem');
+const aiWork = $('aiWork');
+const aiResult = $('aiResult');
+const askAi = $('askAi');
+if (aiMode && aiWorkWrap && aiProblem && aiWork && aiResult && askAi) {
+  const renderAiAnswer = answer => {
+    aiResult.replaceChildren();
+    const lines = String(answer).replaceAll('\r', '').replaceAll('**', '').replaceAll(String.fromCharCode(96).repeat(3), '').split('\n');
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+      const block = document.createElement('p');
+      block.className = 'ai-answer-line';
+      const colon = line.indexOf(':');
+      if (colon > 0 && colon < 28) {
+        const label = document.createElement('strong');
+        label.className = 'ai-answer-label';
+        label.textContent = line.slice(0, colon) + ':';
+        block.append(label, document.createTextNode(' ' + line.slice(colon + 1).trim()));
+        if (line.slice(0, colon).toLowerCase().includes('answer')) block.classList.add('ai-answer-final');
+      } else {
+        block.textContent = line;
+      }
+      aiResult.append(block);
+    }
+    aiResult.classList.add('has-answer');
+  };
+
+  const updateAiMode = () => {
+    const checking = aiMode.value === 'check';
+    aiWorkWrap.hidden = !checking;
+    askAi.firstChild.textContent = checking ? 'Check my solution ' : 'Solve with AI ';
+  };
+  aiMode.addEventListener('change', updateAiMode);
+  updateAiMode();
+
+  askAi.addEventListener('click', async () => {
+    const problem = aiProblem.value.trim();
+    const work = aiWork.value.trim();
+    const mode = aiMode.value;
+    if (!problem) {
+      aiProblem.focus();
+      aiResult.textContent = 'Enter a math problem first.';
+      return;
+    }
+    if (mode === 'check' && !work) {
+      aiWork.focus();
+      aiResult.textContent = 'Paste your solution or steps so the AI can check them.';
+      return;
+    }
+
+    askAi.disabled = true;
+    aiResult.classList.add('is-loading');
+    aiResult.textContent = 'Working through the problem…';
+    try {
+      const response = await fetch('/api/solve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ problem, work: mode === 'check' ? work : '', mode })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'The AI service could not complete this request.');
+      if (payload.answer) renderAiAnswer(payload.answer);
+      else aiResult.textContent = 'The AI returned an empty response. Your problem is still here; please try once more.';
+    } catch (error) {
+      aiResult.textContent = error.message || 'Could not reach the AI service. Please try again.';
+    } finally {
+      askAi.disabled = false;
+      aiResult.classList.remove('is-loading');
+    }
+  });
+}
